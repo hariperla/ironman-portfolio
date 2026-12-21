@@ -46,46 +46,68 @@ function sampleKeys(c) {
   }
 }
 
-// dark studio with softbox strips, so the plates read by their reflections
+// bright warm studio: white softboxes for shine, dark flags so edges stay crisp
 function studio() {
   const s = new THREE.Scene()
-  s.background = new THREE.Color('#04040a')
+  s.background = new THREE.Color('#a88a5c')
   const box = (color, power, w, h, pos) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), side: THREE.DoubleSide }))
     m.position.set(...pos)
     m.lookAt(0, 0, 0)
     s.add(m)
   }
-  box('#fff3ea', 7, 2.4, 5, [4, 3, 4])
-  box('#cfd6ff', 3.2, 1, 6, [-4.5, 1, 3.5])
-  box('#ffffff', 5, 5, 1.6, [0, 6, 1])
-  box('#8a5cff', 9, 1.4, 6, [-5, 1.5, -3])
-  box('#2fe8c6', 7, 1.2, 6, [5, 0.5, -3])
-  box('#7d78a8', 0.7, 8, 2, [0, -4, 4])
+  box('#fff4df', 5, 2.4, 5, [4, 3, 4])
+  box('#fff0d2', 2.6, 1, 6, [-4.5, 1, 3.5])
+  box('#ffffff', 3.6, 5, 1.6, [0, 6, 1])
+  box('#ffb45a', 4, 1.4, 6, [-5, 1.5, -3])
+  box('#ff9a4a', 3, 1.2, 6, [5, 0.5, -3])
+  box('#2a120a', 1, 1.6, 7, [-2.2, 0, 5])
+  box('#2a120a', 1, 1.2, 7, [6, 0, 0.6])
+  box('#3a1c10', 1, 9, 4, [0, -4, 1])
   return s
+}
+
+// cream-to-gold backdrop
+function backdrop() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 512
+  const g = c.getContext('2d')
+  const base = g.createLinearGradient(0, 0, 0, 512)
+  base.addColorStop(0, '#f3e6c9')
+  base.addColorStop(0.6, '#ecd6a8')
+  base.addColorStop(1, '#dfbd7c')
+  g.fillStyle = base
+  g.fillRect(0, 0, 512, 512)
+  const glow = g.createRadialGradient(330, 200, 10, 330, 200, 330)
+  glow.addColorStop(0, 'rgba(255,248,230,0.95)')
+  glow.addColorStop(1, 'rgba(255,248,230,0)')
+  g.fillStyle = glow
+  g.fillRect(0, 0, 512, 512)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
 }
 
 export function createStage(canvas, opts = {}) {
   const reduce = !!opts.reduce
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.05
+  renderer.toneMapping = THREE.NeutralToneMapping
+  renderer.toneMappingExposure = 1
   renderer.outputColorSpace = THREE.SRGBColorSpace
   const mobile = Math.min(window.innerWidth, window.innerHeight) < 700
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 1.75))
 
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color('#05050a')
-  scene.fog = new THREE.FogExp2('#05050a', 0.16)
+  scene.background = backdrop()
 
   const pmrem = new THREE.PMREMGenerator(renderer)
   scene.environment = pmrem.fromScene(studio(), 0.015).texture
-  scene.environmentIntensity = 0.7
+  scene.environmentIntensity = 0.62
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 60)
 
   // ── lights ──────────────────────────────────────────────────────────────
-  const key = new THREE.DirectionalLight('#fff4ea', 1.5)
+  const key = new THREE.DirectionalLight('#fff1d8', 1.7)
   key.position.set(1.6, 4, 2.6)
   key.target.position.set(0, 1, 0)
   scene.add(key.target)
@@ -98,18 +120,18 @@ export function createStage(canvas, opts = {}) {
     key.shadow.normalBias = 0.004
   }
   scene.add(key)
-  const rimV = new THREE.DirectionalLight(PALETTE.violet, 1.6)
-  rimV.position.set(-3, 2.5, -3)
-  scene.add(rimV)
-  const rimT = new THREE.DirectionalLight(PALETTE.teal, 1.1)
-  rimT.position.set(3, 1, -2.5)
-  scene.add(rimT)
-  const fill = new THREE.HemisphereLight('#6d6aa8', '#050508', 0.5)
+  const rimL = new THREE.DirectionalLight(PALETTE.amber, 1.2)
+  rimL.position.set(-3, 2.5, -3)
+  scene.add(rimL)
+  const rimR = new THREE.DirectionalLight(PALETTE.red, 0.8)
+  rimR.position.set(3, 1, -2.5)
+  scene.add(rimR)
+  const fill = new THREE.HemisphereLight('#fff3da', '#a9793a', 0.5)
   scene.add(fill)
-  const coreLight = new THREE.PointLight(PALETTE.teal, 0, 2.5, 2)
+  const coreLight = new THREE.PointLight(PALETTE.amber, 0, 2.5, 2)
   coreLight.position.set(0, 1.41, 0.45)
   scene.add(coreLight)
-  const faceLight = new THREE.PointLight(PALETTE.teal, 0, 0.6, 2)
+  const faceLight = new THREE.PointLight(PALETTE.amber, 0, 0.6, 2)
   faceLight.position.set(0, 1.78, 0.25)
   scene.add(faceLight)
 
@@ -133,10 +155,9 @@ export function createStage(canvas, opts = {}) {
         float spokes = smoothstep(.985,1., cos(atan(p.y,p.x)*12.)) * step(.25,r);
         float scan = smoothstep(.04,.0, abs(r - fract(uTime*.18)*1.2));
         float fade = smoothstep(1.,.05,r);
-        vec3 teal = vec3(.25,.96,.82); vec3 vio = vec3(.6,.42,1.);
-        vec3 col = mix(vio, teal, r) * (ring*.35 + spokes*.18 + scan*.9*uPower);
-        float core = smoothstep(.32,.0,r)*.25*uPower;
-        gl_FragColor = vec4(col + teal*core, (ring*.35+spokes*.18+scan*.8*uPower+core) * fade);
+        vec3 red = vec3(.5,.05,.04); vec3 gold = vec3(.62,.36,.06);
+        float a = ring*.5 + spokes*.22 + scan*.6*uPower;
+        gl_FragColor = vec4(mix(red, gold, smoothstep(.1,.8,r)), clamp(a,0.,1.)*fade);
       }`,
   })
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), floorMat)
@@ -145,18 +166,32 @@ export function createStage(canvas, opts = {}) {
   scene.add(floor)
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(6, 64),
-    new THREE.MeshStandardMaterial({ color: '#0b0a14', metalness: 0, roughness: 0.95 }),
+    new THREE.ShadowMaterial({ color: '#4a2408', opacity: 0.32 }),
   )
   ground.rotation.x = -Math.PI / 2
   ground.receiveShadow = true
   scene.add(ground)
 
+  // soft contact shadow, also there when real shadows are off
+  const contact = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.5, 1),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+      fragmentShader: `varying vec2 vUv; void main(){ float d = length(vUv-.5)*2.; gl_FragColor = vec4(.2,.08,.02, pow(smoothstep(1.,0.,d),2.)*.5); }`,
+    }),
+  )
+  contact.rotation.x = -Math.PI / 2
+  contact.position.y = 0.002
+  scene.add(contact)
+
   // ── holo rings around the body ──────────────────────────────────────────
-  const ringMat = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })
+  const ringMat = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })
   const rings = [0.35, 1.05, 1.5].map((y, i) => {
     const g = new THREE.Group()
-    const m = new THREE.Mesh(new THREE.RingGeometry(0.42 + i * 0.05, 0.425 + i * 0.05, 128, 1, 0, Math.PI * (1.2 + i * 0.25)), ringMat(i % 2 ? PALETTE.violet : PALETTE.teal))
-    const ticks = new THREE.Mesh(new THREE.RingGeometry(0.45 + i * 0.05, 0.47 + i * 0.05, 90, 1), ringMat(PALETTE.teal))
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.42 + i * 0.05, 0.425 + i * 0.05, 128, 1, 0, Math.PI * (1.2 + i * 0.25)), ringMat(i % 2 ? '#8a5a0c' : '#a11d1d'))
+    const ticks = new THREE.Mesh(new THREE.RingGeometry(0.45 + i * 0.05, 0.47 + i * 0.05, 90, 1), ringMat('#8a5a0c'))
     ticks.material.wireframe = true
     g.add(m, ticks)
     g.rotation.x = -Math.PI / 2
@@ -183,7 +218,6 @@ export function createStage(canvas, opts = {}) {
   const pMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
     uniforms: { uTime: { value: 0 }, uPix: { value: renderer.getPixelRatio() }, uBoost: { value: 0 } },
     vertexShader: `
       attribute float seed; uniform float uTime; uniform float uPix; varying float vS;
@@ -196,8 +230,8 @@ export function createStage(canvas, opts = {}) {
     fragmentShader: `
       varying float vS; uniform float uBoost;
       void main(){ float d = length(gl_PointCoord-.5); float a = smoothstep(.5,.0,d);
-        vec3 c = mix(vec3(.6,.42,1.), vec3(.3,1.,.85), vS);
-        gl_FragColor = vec4(c*(1.+uBoost), a*(.45+uBoost*.3)); }`,
+        vec3 c = mix(vec3(.5,.06,.04), vec3(.66,.38,.06), step(.35,vS));
+        gl_FragColor = vec4(c, a*(.45+uBoost*.3)); }`,
   })
   scene.add(new THREE.Points(pGeo, pMat))
 
@@ -207,11 +241,10 @@ export function createStage(canvas, opts = {}) {
     new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
       side: THREE.DoubleSide,
       uniforms: { uO: { value: 0.0 } },
       vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv=uv; vN = normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);} `,
-      fragmentShader: `varying vec2 vUv; varying vec3 vN; uniform float uO; void main(){ float f = pow(1.-abs(vN.z),2.); float a = smoothstep(0.,.9,vUv.y)*smoothstep(1.,.6,vUv.y); gl_FragColor = vec4(vec3(.45,.35,1.)*1.2, f*a*uO*.22);} `,
+      fragmentShader: `varying vec2 vUv; varying vec3 vN; uniform float uO; void main(){ float f = pow(1.-abs(vN.z),2.); float a = smoothstep(0.,.9,vUv.y)*smoothstep(1.,.6,vUv.y); gl_FragColor = vec4(vec3(1.,.93,.74), f*a*uO*.5);} `,
     }),
   )
   shaft.position.set(0, 2.2, -0.6)
@@ -220,7 +253,7 @@ export function createStage(canvas, opts = {}) {
   // ── post ────────────────────────────────────────────────────────────────
   const composer = new EffectComposer(renderer)
   composer.addPass(new RenderPass(scene, camera))
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.4, 0.4, 1.25)
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.2, 0.35, 1.5)
   composer.addPass(bloom)
   composer.addPass(new OutputPass())
 
@@ -310,7 +343,7 @@ export function createStage(canvas, opts = {}) {
     }
     const vm = armor.materials.visorMat
     const visorLevel = visorOn * flick * (0.25 + 0.75 * (1 - open))
-    vm.color.copy(PALETTE.teal).multiplyScalar(0.2 + 2.2 * visorLevel)
+    vm.color.set('#ff3d0a').multiplyScalar(0.12 + 0.9 * visorLevel)
     armor.holo.material.uniforms.uTime.value = time
     armor.holo.material.uniforms.uO.value = smooth(range(open, 0.15, 0.9))
     armor.holo.visible = open > 0.02
@@ -354,13 +387,14 @@ export function createStage(canvas, opts = {}) {
     const coreLvl = clamp(ignite) * (1 + overdrive * 0.4)
     const pulse = 1 + Math.sin(time * 3.2) * 0.12 * coreLvl
     state.stats.core = Math.round(clamp(ignite) * 100 + overdrive * 40)
-    armor.materials.coreMat.color.set('#bffff2').multiplyScalar(0.15 + 2.2 * coreLvl * pulse)
-    armor.materials.glowTeal.color.copy(PALETTE.teal).multiplyScalar(0.25 + 1.9 * clamp(ignite * 0.8 + 0.25 + flash))
-    armor.materials.glowViolet.color.copy(PALETTE.violet).multiplyScalar(0.3 + 1.9 * clamp(ignite * 0.8 + 0.3 + flash))
+    armor.materials.coreMat.color.set('#ffb52e').multiplyScalar(0.25 + 0.85 * coreLvl * pulse)
+    armor.materials.glowAmber.color.copy(PALETTE.amber).multiplyScalar(0.35 + 0.65 * clamp(ignite * 0.8 + 0.25 + flash))
+    armor.materials.glowRed.color.copy(PALETTE.red).multiplyScalar(0.45 + 0.5 * clamp(ignite * 0.8 + 0.3 + flash))
     armor.materials.under.emissiveIntensity = 0.08 + 0.18 * coreLvl
-    coreLight.intensity = coreLvl * 0.16 * pulse
+    coreLight.intensity = coreLvl * 0.05 * pulse
     if (armor.core) {
       armor.core.crystal.rotation.y = time * 1.1
+      armor.core.halo.material.uniforms.uO.value = coreLvl * 0.6 * pulse
       armor.core.cage.rotation.y = Math.sin(time * 0.9) * 0.5 * coreLvl
     }
 
@@ -376,8 +410,7 @@ export function createStage(canvas, opts = {}) {
     pMat.uniforms.uTime.value = time
     pMat.uniforms.uBoost.value = overdrive
     shaft.material.uniforms.uO.value = smooth(range(c, 0.6, 1.0))
-    bloom.strength = 0.36 + overdrive * 0.12
-    scene.fog.density = 0.16 - overdrive * 0.05
+    bloom.strength = 0.2 + overdrive * 0.08
   }
 
   // step quality down on machines that can't hold ~27 fps

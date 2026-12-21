@@ -137,7 +137,7 @@ function HUD({ chapter, stats, go, ready }) {
       <a className="hud__brand" href="#intro" onClick={(e) => go(e, 0)}>
         <svg viewBox="0 0 40 40" aria-hidden="true">
           <path d="M20 3 L35 11.5 L35 28.5 L20 37 L5 28.5 L5 11.5Z" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M20 10 L26 20 L20 30 L14 20Z" fill="var(--teal)" />
+          <path d="M20 10 L26 20 L20 30 L14 20Z" fill="var(--red)" />
         </svg>
         <span>
           <b>NACRE-12</b>
@@ -468,7 +468,7 @@ export default function App() {
     try {
       stage = createStage(canvasRef.current, { reduce: reduceMotion, manual })
     } catch (err) {
-      // no WebGL: the page still works as a plain dark layout
+      // no WebGL: the page still works as a plain light layout
       console.warn('3D stage unavailable', err)
       setBooted(true)
       return
