@@ -18,15 +18,21 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const lerp = (a, b, t) => a + (b - a) * t
 const range = (v, a, b) => clamp((v - a) / (b - a))
 
+// when each armor stage starts, as a fraction of the experience chapter:
+// core during the 2026 block, then one layer per role
+const STAGE_AT = [0, 0.31, 0.485, 0.66, 0.835]
+
 // camera keyframes by chapter; shift moves the subject horizontally on wide screens
 const KEYS = [
   { c: 0.0, pos: [-0.26, 1.8, 0.98], tgt: [0, 1.755, 0], shift: 0.21, fov: 27 },
   { c: 0.5, pos: [0.3, 1.72, 1.5], tgt: [0, 1.55, 0], shift: 0.21, fov: 32 },
   { c: 1.0, pos: [0.9, 1.25, 3.3], tgt: [0, 1.02, 0], shift: 0.21, fov: 36 },
-  { c: 1.24, pos: [1.0, 0.75, 2.7], tgt: [0, 0.78, 0], shift: 0.21, fov: 36 },
-  { c: 1.46, pos: [-0.75, 1.35, 2.3], tgt: [0, 1.16, 0], shift: 0.21, fov: 36 },
-  { c: 1.68, pos: [-1.25, 1.35, 2.5], tgt: [0, 1.14, 0], shift: 0.21, fov: 36 },
-  { c: 1.95, pos: [0.35, 1.1, 3.1], tgt: [0, 1.02, 0], shift: 0.21, fov: 36 },
+  { c: 1.12, pos: [0.5, 1.45, 1.9], tgt: [0, 1.36, 0], shift: 0.23, fov: 34 },
+  { c: 1.28, pos: [-0.35, 1.4, 1.9], tgt: [0, 1.34, 0], shift: 0.23, fov: 34 },
+  { c: 1.42, pos: [-0.7, 1.4, 2.4], tgt: [0, 1.24, 0], shift: 0.21, fov: 36 },
+  { c: 1.58, pos: [-1.1, 1.35, 2.5], tgt: [0, 1.18, 0], shift: 0.21, fov: 36 },
+  { c: 1.76, pos: [0.9, 0.95, 2.5], tgt: [0, 0.92, 0], shift: 0.21, fov: 36 },
+  { c: 1.95, pos: [0.5, 1.0, 3.1], tgt: [0, 0.98, 0], shift: 0.21, fov: 36 },
   { c: 2.18, pos: [0.3, 1.5, 0.95], tgt: [0, 1.42, 0.05], shift: 0, fov: 30 },
   { c: 2.85, pos: [-0.5, 1.36, 1.3], tgt: [0, 1.42, 0.05], shift: 0, fov: 30 },
   { c: 3.0, pos: [0.45, 1.35, 2.2], tgt: [0, 1.28, 0], shift: -0.24, fov: 36 },
@@ -354,10 +360,10 @@ export function createStage(canvas, opts = {}) {
     // plates — scattered until their stage is reached in the experience chapter
     const exp = clamp(c - 1) // 0..1 through experience
     let locked = 0
-    const lockFlash = [0, 0, 0, 0]
+    const lockFlash = [0, 0, 0, 0, 0]
     for (const part of armor.parts) {
-      const stageStart = part.stage * 0.22 + 0.04
-      let a = range(exp, stageStart + part.delay * 0.05, stageStart + 0.13 + part.delay * 0.05)
+      const stageStart = STAGE_AT[part.stage]
+      let a = range(exp, stageStart + part.delay * 0.04, stageStart + (part.stage ? 0.1 : 0.045) + part.delay * 0.04)
       if (c >= 1.98) a = 1
       a = ease(a)
       if (a > 0.995) locked++
@@ -381,8 +387,8 @@ export function createStage(canvas, opts = {}) {
 
     const flash = Math.max(...lockFlash) * 0.6 // seams flare as any layer locks in
 
-    // core: dim → ignites at stage 3 → overdrive in projects → steady in contact
-    const ignite = smooth(range(exp, 0.72, 0.95)) + (c >= 1.98 ? 1 : 0)
+    // core: dim → ignites once seated → overdrive in projects → steady in contact
+    const ignite = smooth(range(exp, 0.06, 0.1)) + (c >= 1.98 ? 1 : 0)
     const overdrive = smooth(range(c, 1.95, 2.3)) * (1 - smooth(range(c, 2.8, 3.0)))
     const coreLvl = clamp(ignite) * (1 + overdrive * 0.4)
     const pulse = 1 + Math.sin(time * 3.2) * 0.12 * coreLvl

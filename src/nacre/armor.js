@@ -11,7 +11,7 @@ import { clamp, lerp, loft, patch, section, slab } from './sculpt.js'
  * "pearl core". Everything is sculpted with the helpers in sculpt.js.
  *
  * Each plate sits in a pivot so it can fly in from a scattered pose.
- * stage 0 legs/pelvis · 1 torso · 2 arms · 3 core   (the helmet is always on)
+ * stage 0 core · 1 torso · 2 arms · 3 hips/thighs · 4 shins/boots   (the helmet is always on)
  */
 
 const TAU = Math.PI * 2
@@ -286,9 +286,9 @@ export function buildArmor() {
     }
   })
 
-  // ── stage 3: the pearl core, a faceted vertical diamond ──────────────────
+  // ── stage 0: the pearl core, a faceted vertical diamond ──────────────────
   const dia = (w, h) => [[0, h], [w, 0], [0, -h], [-w, 0]]
-  plate(body, 3, (p) => {
+  plate(body, 0, (p) => {
     const z = T(0, CY, 0)[2] + 0.014
     const g = new THREE.Group()
     g.position.set(0, CY, z)
@@ -488,8 +488,8 @@ export function buildArmor() {
     })
   }
 
-  // ── stage 0: pelvis + legs ───────────────────────────────────────────────
-  plate(body, 0, (p) => {
+  // ── stages 3 and 4: pelvis + legs ───────────────────────────────────────────────
+  plate(body, 3, (p) => {
     for (const s of [-1, 1]) {
       mesh(panel(T, { s, a0: 0.12, a1: 3.12, y0: (u) => 1.004 + 0.012 * u, y1: (u) => 0.972 + 0.012 * u, off: 0.016, t: 0.01, nu: 40, nv: 5 }), bronze, p)
       mesh(panel(T, { s, a0: 0.02, a1: (v) => 0.55 - 0.42 * v, y0: 0.962, y1: 0.862, off: 0.014, t: 0.01 }), ivory, p)
@@ -512,7 +512,7 @@ export function buildArmor() {
   ])
   for (const s of [-1, 1]) {
     // hip tasset
-    plate(body, 0, (p) => {
+    plate(body, 3, (p) => {
       mesh(panel(T, { s, a0: (v) => 0.75 + 0.25 * v, a1: (v) => 2.2 - 0.2 * v, y0: 0.972, y1: (u) => 0.875 - 0.045 * Math.sin(u * Math.PI), off: (0.026), puff: 0.01, t: 0.011 }), ivory, p)
       mesh(panel(T, { s, a0: 2.25, a1: 3.1, y0: 0.972, y1: (u) => 0.86 + 0.02 * u, off: 0.018, puff: 0.008, t: 0.01 }), champagne, p)
     })
@@ -522,22 +522,22 @@ export function buildArmor() {
     body.add(leg)
     mesh(loft(Leg, 0.02, -0.86, -0.004, 30, 64), under, leg)
 
-    plate(leg, 0, (p) => {
+    plate(leg, 3, (p) => {
       mesh(panel(Leg, { s, a0: -0.72, a1: 0.98, y0: (u) => -0.05 - 0.035 * (1 - u), y1: (u) => -0.325 - 0.03 * Math.sin(u * Math.PI), off: 0.015, puff: 0.007, t: 0.011, nv: 26 }), ivory, p)
       mesh(panel(Leg, { s, a0: 0.1, a1: 0.14, y0: -0.12, y1: -0.3, off: 0.0225, t: 0.001, nu: 2 }), glowRed, p)
     })
-    plate(leg, 0, (p) => {
+    plate(leg, 3, (p) => {
       mesh(panel(Leg, { s, a0: 1.06, a1: 2.3, y0: -0.04, y1: -0.29, off: 0.013, puff: 0.005, t: 0.01, nv: 22 }), gold, p)
       mesh(panel(Leg, { s, a0: 2.38, a1: 3.9, y0: -0.06, y1: -0.31, off: 0.011, t: 0.009, nv: 22 }), champagne, p)
     })
     // knee
-    plate(leg, 0, (p) => {
+    plate(leg, 3, (p) => {
       mesh(slab([[0, 0.056], [0.03, 0.022], [0.034, -0.012], [0, -0.056], [-0.034, -0.012], [-0.03, 0.022]], 0.012, 0.007), ivory, p, [0, -0.408, 0.058], [-0.06, 0, 0])
       mesh(slab([[0, 0.03], [0.015, 0.006], [0, -0.028], [-0.015, 0.006]], 0.001, 0.0008, [[0, 0.025], [0.012, 0.006], [0, -0.0235], [-0.012, 0.006]]), glowAmber, p, [0, -0.406, 0.0715], [-0.06, 0, 0])
       mesh(panel(Leg, { s, a0: 0.8, a1: 2.0, y0: -0.375, y1: -0.44, off: 0.012, t: 0.008, nv: 6 }), bronze, p)
     })
     // greave with a raised shin keel
-    plate(leg, 0, (p) => {
+    plate(leg, 4, (p) => {
       mesh(patch((u, v) => {
         const a = lerp(-1.18, 1.18, u) * s
         const y = lerp(-0.462 + 0.03 * (1 - Math.abs(u * 2 - 1)) * -1, -0.79, v)
@@ -545,12 +545,12 @@ export function buildArmor() {
         return [x, yy, z + 0.016 * Math.exp(-((a / 0.26) ** 2)) * Math.sin(Math.PI * clamp(v * 1.1))]
       }, { flip: s < 0, nu: 34, nv: 28, t: 0.011 }), ivory, p)
     })
-    plate(leg, 0, (p) => {
+    plate(leg, 4, (p) => {
       mesh(panel(Leg, { s, a0: 1.26, a1: 5.02, y0: -0.475, y1: -0.735, off: 0.012, puff: 0.005, t: 0.01, nu: 34, nv: 22 }), crimson, p)
       mesh(panel(Leg, { s, a0: 1.6, a1: 4.68, y0: -0.75, y1: -0.8, off: 0.01, t: 0.007, nv: 6 }), bronze, p)
     })
     // boot, lofted heel to toe
-    plate(leg, 0, (p) => {
+    plate(leg, 4, (p) => {
       const boot = (grow) => (u, v) => {
         const z = lerp(-0.068, 0.158, v)
         const w = lerp(0.036, 0.05, Math.sin(Math.min(1, v * 1.25) * HALF)) * Math.sqrt(clamp(1.04 - Math.max(0, v - 0.7) ** 2 * 9)) + grow

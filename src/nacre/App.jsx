@@ -1,6 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { profile, stats, marks, primaryBuilds, garageLab, systems, achievements, comms } from '../data.js'
+import { recent } from './recent.js'
 import { createStage } from './scene.js'
 
 const CHAPTERS = [
@@ -10,13 +11,16 @@ const CHAPTERS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// how each career chapter maps onto the armour (presentation only; facts come from data.js)
+// newest role first; the armor builds outward from the core to match.
+// (Layer names are presentation only; facts come from data.js.)
+const ROLES = [...marks].reverse()
 const LAYERS = [
-  { layer: 'Foundation', parts: 'Legs · pelvis · stance' },
-  { layer: 'Drivetrain', parts: 'Torso · spine · collar' },
+  { layer: 'Command frame', parts: 'Chest · spine · collar' },
   { layer: 'Sensors & reach', parts: 'Shoulders · arms · hands' },
-  { layer: 'Core ignition', parts: 'Pearl core · full power' },
+  { layer: 'Drivetrain', parts: 'Hips · thighs · knees' },
+  { layer: 'Foundation', parts: 'Shins · boots · stance' },
 ]
+const NOW_SHARE = 0.3 // part of the experience chapter given to the 2026 block
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -127,9 +131,9 @@ function useClock() {
 
 function HUD({ chapter, stats, go, ready }) {
   const now = useClock()
-  const active = Math.min(3, Math.floor(chapter + 0.12))
+  const active = Math.min(3, Math.floor(chapter + 0.01))
   return (
-    <div className={`hud ${ready ? 'hud--on' : ''} ${chapter > 2.02 && chapter < 2.97 ? 'hud--reading' : ''}`}>
+    <div className={`hud ${ready ? 'hud--on' : ''} ${(chapter > 1.01 && chapter < 1.29) || (chapter > 2.02 && chapter < 2.97) ? 'hud--reading' : ''}`}>
       <div className="hud__corner hud__corner--tl" />
       <div className="hud__corner hud__corner--tr" />
       <div className="hud__corner hud__corner--bl" />
@@ -228,54 +232,6 @@ function Intro({ refEl, p, ready }) {
   )
 }
 
-function Experience({ refEl, p }) {
-  const idx = p < 0.22 ? 0 : p < 0.44 ? 1 : p < 0.66 ? 2 : 3
-  const m = marks[idx]
-  const L = LAYERS[idx]
-  const year = m.period.split('—')[0].trim()
-  return (
-    <section id="experience" ref={refEl} className="chapter chapter--exp">
-      <div className="sticky">
-        <div className="exp">
-          <p className="kicker">
-            <span className="dot" /> Experience · {marks.length} layers, one armor
-          </p>
-          <div className="exp__year" aria-hidden="true">
-            <Scramble key={year} text={year} speed={40} />
-          </div>
-          <div className="exp__card" key={idx}>
-            <div className="exp__layer">
-              Layer 0{idx + 1} · {L.layer} <span>{L.parts}</span>
-            </div>
-            <h2 className="exp__company">{m.company}</h2>
-            <h3 className="exp__role">{m.role}</h3>
-            <p className="exp__period">{m.period}</p>
-            <ul className="exp__bullets">
-              {m.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-            <div className="tags">
-              {m.tags.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-          </div>
-          <ol className="exp__rail">
-            {marks.map((mk, i) => (
-              <li key={i} className={i < idx ? 'is-done' : i === idx ? 'is-active' : ''}>
-                <i />
-                <span>{mk.period.split('—')[0].trim()}</span>
-                <b>{mk.company}</b>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function TiltCard({ children, className }) {
   const ref = useRef(null)
   const onMove = (e) => {
@@ -316,6 +272,95 @@ function Reveal({ children, className = '', delay = 0, as: Tag = 'div' }) {
     <Tag ref={ref} className={`reveal ${seen ? 'is-in' : ''} ${className}`} style={{ transitionDelay: `${delay}s` }}>
       {children}
     </Tag>
+  )
+}
+
+const Recent = memo(function Recent({ refEl }) {
+  return (
+    <div className="now" ref={refEl}>
+      <div className="now__col">
+        <Reveal className="now__head">
+          <p className="kicker">
+            <span className="dot" /> Now · {recent.company} · {recent.year}
+          </p>
+          <h2 className="display">
+            {recent.title[0]}
+            <br />
+            <span className="grad">{recent.title[1]}</span>
+          </h2>
+          <p className="now__sum">{recent.summary}</p>
+        </Reveal>
+        <div className="now__nums">
+          {recent.numbers.map((n, i) => (
+            <Reveal key={n.label} delay={(i % 2) * 0.08} className="num">
+              <b>{n.value}</b>
+              <span>{n.label}</span>
+              <i>{n.note}</i>
+            </Reveal>
+          ))}
+        </div>
+        <ol className="now__work">
+          {recent.work.map((w) => (
+            <Reveal key={w.name} as="li">
+              <em>{w.when}</em>
+              <h3>{w.name}</h3>
+              <p>{w.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </div>
+  )
+})
+
+function Experience({ refEl, nowRef, rolesRef, p }) {
+  const idx = Math.min(3, Math.floor(p * 4))
+  const m = ROLES[idx]
+  const L = LAYERS[idx]
+  const year = m.period.split('—')[0].trim()
+  return (
+    <section id="experience" ref={refEl} className="chapter">
+      <Recent refEl={nowRef} />
+      <div className="roles" ref={rolesRef}>
+        <div className="sticky">
+          <div className="exp">
+            <p className="kicker">
+              <span className="dot" /> Career · newest first
+            </p>
+            <div className="exp__year" aria-hidden="true">
+              <Scramble key={year} text={year} speed={40} />
+            </div>
+            <div className="exp__card" key={idx}>
+              <div className="exp__layer">
+                {L.layer} <span>{L.parts}</span>
+              </div>
+              <h2 className="exp__company">{m.company}</h2>
+              <h3 className="exp__role">{m.role}</h3>
+              <p className="exp__period">{m.period}</p>
+              <ul className="exp__bullets">
+                {m.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <div className="tags">
+                {m.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+            </div>
+            <ol className="exp__rail">
+              {ROLES.map((mk, i) => (
+                <li key={mk.period} className={i < idx ? 'is-done' : i === idx ? 'is-active' : ''}>
+                  <i />
+                  <span>{mk.period.split('—')[0].trim()}</span>
+                  <b>{mk.company}</b>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -458,6 +503,8 @@ export default function App() {
   const stageRef = useRef(null)
   const lenisRef = useRef(null)
   const refs = [useRef(null), useRef(null), useRef(null), useRef(null)]
+  const nowRef = useRef(null)
+  const rolesRef = useRef(null)
   const [chapter, setChapter] = useState(0)
   const [prog, setProg] = useState([0, 0, 0, 0])
   const [stats, setStats] = useState({ plates: 0, total: 0, core: 0 })
@@ -514,8 +561,15 @@ export default function App() {
         const span = Math.max(1, el.offsetHeight - vh)
         return clamp((y - el.offsetTop) / span)
       })
+      // experience = the 2026 block, then the pinned roles
+      const top = refs[1].current.offsetTop
+      const rolesTop = top + nowRef.current.offsetHeight
+      const pNow = clamp((y - top) / (rolesTop - top))
+      const pRoles = clamp((y - rolesTop) / Math.max(1, rolesRef.current.offsetHeight - vh))
+      ps[1] = pRoles
+      const pExp = pNow * NOW_SHARE + pRoles * (1 - NOW_SHARE)
       let c = 0
-      for (let i = 0; i < 4; i++) if (y >= refs[i].current.offsetTop - 1) c = i + (i < 3 ? ps[i] : 0)
+      for (let i = 0; i < 4; i++) if (y >= refs[i].current.offsetTop - 1) c = i + [ps[0], pExp, ps[2], 0][i]
       // projects hand over to contact when contact reaches the top (or the page ends)
       const maxY = document.documentElement.scrollHeight - vh
       const projEl = refs[2].current
@@ -536,7 +590,7 @@ export default function App() {
   const go = (e, i) => {
     e.preventDefault()
     const el = refs[i].current
-    const y = el.offsetTop + (i === 1 ? window.innerHeight * 0.45 : 0)
+    const y = el.offsetTop
     if (lenisRef.current) lenisRef.current.scrollTo(y, { duration: 1.8 })
     else window.scrollTo(0, y)
   }
@@ -550,7 +604,7 @@ export default function App() {
       <HUD chapter={chapter} stats={stats} go={go} ready={booted} />
       <main>
         <Intro refEl={refs[0]} p={prog[0]} ready={booted} />
-        <Experience refEl={refs[1]} p={prog[1]} />
+        <Experience refEl={refs[1]} nowRef={nowRef} rolesRef={rolesRef} p={prog[1]} />
         <Projects refEl={refs[2]} />
         <Contact refEl={refs[3]} />
       </main>
