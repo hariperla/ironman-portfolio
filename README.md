@@ -8,6 +8,13 @@ reactor dial, hologram project cards, and suit-systems skill diagnostics.
 
 **Stack:** Vite · React 19 · Tailwind CSS v4 · Framer Motion 12 · Three.js (react-three-fiber)
 
+## Second page: NACRE-12
+
+**`/nacre/`** (`nacre/index.html`, code in `src/nacre/`) is a separate scroll-driven 3D page. It reads the
+same `src/data.js`, so content edits update both pages. The armor is an original design, sculpted in code
+(`armor.js`, `sculpt.js`) with no imported models; `scene.js` holds camera, lighting and animation.
+Dev URL: `http://localhost:5173/nacre/`.
+
 ## Run
 
 ```bash
