@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Festival paper-craft portfolio</title>
+<meta name="claude:search" content="A professional portfolio page for Hari Charan Perla, styled as a cut-paper festival: kites, marigold garlands, layered hills and folding cards that open as you scroll. Visitors read the career, projects, skills and contact details, and can switch the 2026 projects between rolled up inside the Rivian role and a separate section. Also a personal website, resume site or CV page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FFF7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="me" href="#top">Hari Perla</a>
+  <nav aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#builds">Projects</a>
+    <a class="wide" href="#toolkit">Skills</a>
+    <a class="wide" href="#hobbies">Hobbies</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- Opening scene: the camera travels through the paper layers to the numbers -->
+<div class="stagewrap" id="stagewrap">
+  <div class="stage" id="stage">
+    <div class="sun" id="sun" aria-hidden="true"></div>
+    <div class="clouds" id="clouds" aria-hidden="true"></div>
+    <div id="layers" aria-hidden="true"></div>
+    <div class="kites" id="kites" aria-hidden="true"></div>
+    <div class="garland" id="garland" aria-hidden="true"></div>
+
+    <div class="hello" id="hello">
+      <h1 aria-label="Hari Charan Perla" id="name">Hari Charan Perla</h1>
+      <p class="role">Triage Manager, Autonomy, at Rivian</p>
+      <p class="line">I build the pipelines that find the failure before the driver does.</p>
+      <p class="acts"><a class="btn" href="#experience">See my work</a><a class="btn alt" href="#contact">Get in touch</a></p>
+    </div>
+
+    <div class="stats" id="stats">
+      <h2>Twelve years of work, in four numbers</h2>
+      <ul>
+        <li style="--c:#FFB49A"><b>12+</b><span>years in automotive, autonomy and AI</span></li>
+        <li style="--c:#FFE07A"><b>85%</b><span>of manual triage automated</span></li>
+        <li style="--c:#9FE3C4"><b>80%</b><span>of the triage backlog cleared</span></li>
+        <li style="--c:#C9BCFF"><b>40%</b><span>faster issue resolution</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="switchzone">
+
+<section class="exp" id="experience" data-edge="wave" data-c="#FFF7F2,#FFB49A,#FF9F1C">
+  <div class="in">
+    <div class="head">
+      <h2>From heavy machines to self-driving</h2>
+      <p>Twelve years of automotive controls and software and systems engineering, across autonomous driving, performance evaluation, data platforms and large vehicle software programs.</p>
+    </div>
+    <div class="line-area" id="timeline">
+      <svg class="string" id="string" aria-hidden="true"></svg>
+
+      <article class="job">
+        <div class="scene" data-art="rivian" aria-hidden="true"></div>
+        <div class="fold" id="rivian">
+          <div class="leaf"><div class="face" style="--f:#9FE3C4">
+            <p class="when">2022 to present</p>
+            <h3>Rivian</h3>
+            <p class="pos">Triage Manager, Autonomy</p>
+          </div>
+          <div class="leaf"><div class="face">
+            <ul>
+              <li>Lead a team of 5+ engineers triaging high-impact autonomy issues across AEB, ACC/HWA, PAW, RCTW and BSW, on the road and in simulation.</li>
+              <li>Built automated triage workflows that cut issue-resolution time 40% and the backlog 80%.</li>
+              <li>Shipped true/false-positive classification for perception and planner events, with 85–90% less manual triage at about 70–80 events per person per day.</li>
+            </ul>
+          </div>
+          <div class="leaf"><div class="face" style="--f:#F3FBF7">
+            <ul>
+              <li>Wrote the product spec and proof of concept for DistilBERT-based routing of JIRA autonomy issues.</li>
+              <li>Delivered executive dashboards on safety KPIs: phantom braking, false-positive AEB, lane departures and disengagements per 1,000 miles.</li>
+            </ul>
+            <p class="chips"><span>Python</span><span>DistilBERT</span><span>Databricks</span><span>MongoDB</span><span>Leadership</span></p>
+          </div>
+          <div class="leaf"><div class="face y26face" style="--f:#FFF1B8" id="rollup"></div></div>
+          </div></div></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="scene" data-art="lanes" aria-hidden="true"></div>
+        <div class="fold">
+          <div class="leaf"><div class="face" style="--f:#C9BCFF">
+            <p class="when">2020 to 2022</p>
+            <h3>General Motors</h3>
+            <p class="pos">Lead Performance Engineer, Lane Localization</p>
+          </div>
+          <div class="leaf"><div class="face">
+            <ul>
+              <li>Led lane-localization performance tuning for Super Cruise (L2+) and Ultra Cruise (L3).</li>
+              <li>Defined localization metrics and evaluation criteria across road geometries, weather and traffic.</li>
+            </ul>
+          </div>
+          <div class="leaf"><div class="face" style="--f:#F6F3FF">
+            <ul><li>Built Python analytics to process raw vehicle logs and compare performance across releases.</li></ul>
+            <p class="chips"><span>Super Cruise</span><span>Ultra Cruise</span><span>Python</span><span>Metrics</span></p>
+          </div></div></div></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="scene" data-art="cvt" aria-hidden="true"></div>
+        <div class="fold">
+          <div class="leaf"><div class="face" style="--f:#FFB49A">
+            <p class="when">2014 to 2019</p>
+            <h3>General Motors</h3>
+            <p class="pos">Powertrain Controls Software Engineer</p>
+          </div>
+          <div class="leaf"><div class="face">
+            <ul>
+              <li>Principal engineer for CVT control algorithms, from design and calibration to validation and release.</li>
+              <li>Invented the patented ratio-drift control algorithm for cold launches and emergency braking (US 10,690,245 B2).</li>
+            </ul>
+          </div>
+          <div class="leaf"><div class="face" style="--f:#FFF4EE">
+            <ul><li>Built MATLAB and C++ tooling to evaluate large validation datasets.</li></ul>
+            <p class="chips"><span>MATLAB</span><span>C++</span><span>Controls</span><span>US patent</span></p>
+          </div></div></div></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="scene" data-art="digger" aria-hidden="true"></div>
+        <div class="fold">
+          <div class="leaf"><div class="face" style="--f:#FFE07A">
+            <p class="when">2012 to 2014</p>
+            <h3>Caterpillar</h3>
+            <p class="pos">System Software Engineer</p>
+          </div>
+          <div class="leaf"><div class="face">
+            <ul>
+              <li>Designed Stateflow models for sensor calibration logic on heavy-equipment platforms.</li>
+              <li>Performed hardware-in-the-loop testing and validation across multiple machine programs.</li>
+            </ul>
+            <p class="chips"><span>Stateflow</span><span>HIL testing</span><span>Systems</span></p>
+          </div></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="y26" id="projects-2026" data-edge="scallop" data-c="#FFF1B8,#E5484D,#FFC93C" hidden>
+  <div class="in" id="separate"></div>
+</section>
+
+<div class="switch" role="group" aria-label="How to show the 2026 projects">
+  <span>2026 projects</span>
+  <button type="button" data-mode="rolled-up">Rolled up</button>
+  <button type="button" data-mode="separate">Separate</button>
+</div>
+</div>
+
+<section class="builds" id="builds" data-edge="wave" data-c="#DCF3E7,#1E7A52,#9FE3C4">
+  <div class="in">
+    <div class="head"><h2>Selected builds</h2><p>The tools and models behind the triage, drive and safety work.</p></div>
+    <div class="pops" id="pops"></div>
+  </div>
+</section>
+
+<section class="garage" data-edge="zig" data-c="#C9BCFF,#C2185B,#FFB49A">
+  <div class="in">
+    <div class="head"><h2>From the garage</h2><p>Side projects in trading, AI agents and self-driving.</p></div>
+    <ul class="hang" id="hang"></ul>
+  </div>
+</section>
+
+<section class="kit" id="toolkit" data-edge="wave" data-c="#FFF7F2,#FFE07A,#E5484D">
+  <div class="in"><div class="head"><h2>The toolkit</h2></div></div>
+  <div class="strips" id="strips"></div>
+</section>
+
+<section class="wins" data-edge="scallop" data-c="#FFB49A,#C2185B,#FFE07A">
+  <div class="in">
+    <div class="head"><h2>A patent, a degree and a team</h2></div>
+    <div class="winrow">
+      <div class="patent">
+        <div class="rosette" id="rosette" aria-hidden="true"></div>
+        <p class="when">US patent</p>
+        <h3>US 10,690,245 B2</h3>
+        <p class="pos">Ratio-drift control in a CVT</p>
+        <p>Invented and shipped a control algorithm that eliminates ratio drift during cold launches and emergency braking. It runs in production transmissions.</p>
+      </div>
+      <ul class="small">
+        <li style="--c:#FFF1B8"><b>M.S., Purdue University</b><span>Electrical and Computer Engineering, 2009 to 2012</span></li>
+        <li style="--c:#DCF3E7"><b>Team built from 0 to 7</b><span>Assembled Rivian’s autonomy triage team from the ground up</span></li>
+        <li style="--c:#E9E2FF"><b>Two Udacity Nanodegrees</b><span>Self-Driving Car Engineer and Sensor Fusion</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="hob" id="hobbies" data-edge="wave" data-c="#FFE3EC,#9FE3C4,#C9BCFF">
+  <div class="in">
+    <div class="head"><h2>Away from the road</h2><p>What I make, watch and tinker with. Tap one.</p></div>
+    <div class="toys" id="toys"></div>
+  </div>
+</section>
+
+<section class="bye" id="contact" data-edge="scallop" data-c="#FFE07A,#FF9F1C,#C2185B">
+  <div class="in">
+    <div class="env" id="env">
+      <div class="envback" aria-hidden="true"></div>
+      <div class="letter">
+        <h2>Let’s talk</h2>
+        <a class="mail" href="mailto:perlaharicharan@gmail.com">perlaharicharan@gmail.com</a>
+        <p class="ways"><a href="https://www.linkedin.com/in/hari-perla-68561528/">LinkedIn</a><a href="https://github.com/hariperla">GitHub</a><a href="tel:3096213571">309-621-3571</a></p>
+      </div>
+      <div class="envfront" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="ground" id="ground" aria-hidden="true"></div>
+  <footer>Hari Charan Perla, Palo Alto, CA</footer>
+</section>
+</main>
+<script src="art.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
