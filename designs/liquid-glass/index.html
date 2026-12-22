@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liquid glass portfolio</title>
+<meta name="claude:search" content="A personal portfolio page for Hari Charan Perla with a real-time 3D liquid glass sculpture that melts and reforms into a new shape for each section. Light pastel colors with translucent white cards. Has a switch that shows the 2026 projects rolled up inside the Rivian role or as their own section, and hobby buttons that reshape the glass. Also known as a landing page, resume site or 3D website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FFF7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:only light;
+  --paper:#FFF7F2;--ink:#2B2340;--soft:#4A4163;--heart:#C2185B;--berry:#9B1B4B;--green:#1E5A40;--rust:#A8431C;
+  --peach:#FFB49A;--lav:#C9BCFF;--mint:#9FE3C4;--butter:#FFE07A;
+  --head:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --rim:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 10px 22px -12px #fff,inset 0 -14px 26px -18px rgba(155,120,220,.4);
+  --cast:0 22px 50px -22px rgba(43,35,64,.34),0 3px 10px -4px rgba(43,35,64,.1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3,.num,summary,button,nav,.btn{font-family:var(--head)}
+h1,h2,h3{font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(50px,7.4vw,98px);line-height:.94}
+h2{font-size:clamp(38px,5vw,64px);line-height:1}
+h3{font-size:23px;line-height:1.15}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--heart);outline-offset:3px}
+button{font-size:17px;font-weight:600;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gl{position:fixed;inset:0 0 auto;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 45% at 85% 12%,#FFD9C9,transparent),radial-gradient(60% 45% at 8% 60%,#DDD5FF,transparent),radial-gradient(60% 40% at 80% 95%,#CFF1E0,transparent),var(--paper)}
+main,footer{position:relative;z-index:1}
+
+/* glass */
+.card,.top,.seg,.btn,.chip,.role{background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--rim),var(--cast)}
+.lite .card,.lite .top,.lite .seg,.lite .btn,.lite .chip,.lite .role{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.84)}
+.card{border-radius:34px;padding:26px}
+
+.top{position:fixed;z-index:5;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;border-radius:99px;padding:5px;white-space:nowrap;max-width:calc(100% - 24px)}
+.top a{text-decoration:none;font-weight:600;font-size:16px;padding:0 14px;height:44px;display:grid;place-items:center;border-radius:99px}
+.top a:hover{background:rgba(255,255,255,.8)}
+.top .me{font-weight:700;background:var(--ink);color:#fff}
+.top .me:hover{background:var(--berry)}
+
+section{max-width:1240px;margin:auto;padding:clamp(70px,11vh,130px) max(20px,4vw);display:grid;gap:22px}
+.stage{height:42vh;height:42svh}
+.head{display:grid;gap:16px;align-content:start}
+.head p{font-size:19px;color:var(--soft);max-width:54ch}
+.body{display:grid;gap:18px;align-content:start}
+
+#intro{padding-top:70px;min-height:100svh;align-content:center}
+#intro .stage{height:38svh}
+#intro .head{gap:18px}
+#intro .head p{font-size:21px;line-height:1.42;color:var(--ink)}
+.role{justify-self:start;display:flex;align-items:center;gap:10px;border-radius:99px;padding:0 20px 0 16px;height:46px;font:600 18px var(--head);overflow:hidden}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--heart);flex:none;transition:background .5s}
+.drum{height:46px;perspective:300px;display:grid}
+.drum span{grid-area:1/1;display:flex;align-items:center;white-space:nowrap;backface-visibility:hidden;transform-origin:50% 50% -20px;transition:transform .7s cubic-bezier(.5,1.6,.4,1),opacity .35s;transform:rotateX(-100deg);opacity:0}
+.drum .on{transform:none;opacity:1}
+.drum .off{transform:rotateX(100deg)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;text-decoration:none;font-weight:600;font-size:18px;transition:transform .35s cubic-bezier(.4,1.9,.5,1)}
+.btn:hover,.chip:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active,.chip:active{transform:scale(.95)}
+.btn.main{background:var(--heart);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),inset 0 9px 14px -8px rgba(255,255,255,.75),0 16px 30px -14px rgba(194,24,91,.7)}
+
+/* numbers sit on the four drops */
+#numbers{gap:34px}
+#numbers .head{justify-items:center;text-align:center}
+.drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 8px}
+.drops li{text-align:center;display:grid;justify-items:center;gap:8px}
+.orb{width:min(100%,250px);aspect-ratio:1;display:grid;place-items:center}
+.orb .num{font-size:clamp(46px,5.4vw,72px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.drops b{font:600 19px/1.2 var(--head)}
+.drops small{font-size:15px;color:var(--soft);display:block;margin-top:4px}
+
+/* switch */
+.pick{display:grid;gap:10px;justify-items:start}
+.pick>span{font-weight:700;font-size:16px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:99px;padding:5px;width:min(100%,330px)}
+.seg button{position:relative;height:46px;border-radius:99px;transition:color .3s}
+.seg::before{content:"";position:absolute;inset:5px 50% 5px 5px;border-radius:99px;background:var(--ink);box-shadow:inset 0 8px 12px -7px rgba(255,255,255,.6);transition:transform .55s cubic-bezier(.5,1.5,.4,1)}
+.seg [aria-pressed=true]{color:#fff}
+[data-view=apart] .seg::before{transform:translateX(100%)}
+
+/* experience */
+.job{display:grid;gap:14px}
+.job header{display:grid;gap:4px}
+.job time{font-weight:800;font-size:16px;color:var(--berry)}
+.job h3{font-size:30px}
+.job header p{font:600 18px/1.3 var(--head);color:var(--soft)}
+.list{display:grid;gap:10px}
+.list li{padding-left:24px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--c,var(--lav));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8),0 1px 3px rgba(43,35,64,.3)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags li{font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.75)}
+
+.roll{position:relative;margin-top:4px;padding-bottom:16px}
+.roll::before,.roll::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:50px;border-radius:26px;background:var(--lav);z-index:-1;transition:transform .5s,opacity .4s;box-shadow:inset 0 0 0 1.5px #fff}
+.roll::after{left:30px;right:30px;bottom:0;background:var(--mint);z-index:-2}
+.roll.open::before,.roll.open::after{transform:translateY(-40px);opacity:0}
+.roll>button{width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:18px 18px 18px 22px;border-radius:26px;background:linear-gradient(100deg,#FFE3EC,#FFF1B8);box-shadow:inset 0 0 0 1.5px #fff,0 10px 24px -14px rgba(43,35,64,.4)}
+.roll>button b{font-size:21px;line-height:1.15;font-weight:700}
+.roll>button span{font:600 16px/1.35 Nunito,sans-serif;color:var(--soft)}
+.roll>button i{grid-area:1/2/3/3;width:44px;height:44px;border-radius:50%;background:var(--ink);position:relative;transition:transform .5s cubic-bezier(.5,1.6,.4,1)}
+.roll i::before,.roll i::after{content:"";position:absolute;left:13px;top:20.5px;width:18px;height:3px;border-radius:3px;background:#fff}
+.roll i::after{transform:rotate(90deg)}
+.roll.open i{transform:rotate(135deg)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.3,1,.4,1),visibility .7s;visibility:hidden}
+.open>.fold{grid-template-rows:1fr;visibility:visible}
+.fold>div{overflow:hidden}
+[data-view=apart] .roll,[data-view=rolled] #y2026,[data-view=rolled] .moved{display:none}
+.moved{font-weight:700}
+.moved a,.link{color:var(--berry);font-weight:800;text-underline-offset:4px}
+.moved a{display:inline-block;padding:10px 0}
+
+/* the 2026 block, one element that moves between the two views */
+.work26{display:grid;gap:18px}
+.fold .work26{padding-top:20px}
+.fig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fig li{border-radius:26px;padding:18px;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 12px 20px -12px #fff}
+.fig .num{display:block;font-size:clamp(32px,3.7vw,46px);font-weight:700;line-height:1;margin-bottom:8px;white-space:nowrap}
+.fig b{display:block;font-size:16px;line-height:1.25;font-weight:800}
+.fig small{display:block;font-size:15px;line-height:1.35;margin-top:6px;color:var(--ink)}
+.proj{display:grid;gap:12px}
+.proj li{display:grid;gap:6px}
+.proj time{font-weight:800;font-size:15px;color:var(--berry)}
+.fold .proj{gap:0}
+.fold .proj li{padding:18px 0;border-top:2px dotted rgba(43,35,64,.28)}
+.fold .proj h3{font-size:20px}
+#y2026 .fig li{background:color-mix(in srgb,var(--c) 72%,transparent)}
+#y2026 .proj li{border-radius:30px;padding:24px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--rim),var(--cast)}
+.lite #y2026 .proj li{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.84)}
+
+/* projects */
+.build{display:grid;gap:12px;align-content:start}
+.build .tags li{background:color-mix(in srgb,var(--c) 45%,#fff)}
+.side{display:grid;gap:0}
+.side li{padding:16px 0;border-top:2px dotted rgba(43,35,64,.28);display:grid;gap:4px}
+.side h3{font-size:19px}
+.side .link{display:inline-block;padding:8px 0;justify-self:start}
+.skill{display:grid;gap:12px}
+.skills{display:grid;gap:14px}
+.patent{background:linear-gradient(140deg,rgba(255,241,184,.86),rgba(255,228,214,.8));gap:10px;display:grid}
+.patent .num{font-size:clamp(36px,4.6vw,58px);font-weight:700;line-height:1}
+.trio{display:grid;gap:14px}
+.trio .card{display:grid;gap:6px;align-content:start}
+
+.hob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chip{display:flex;align-items:center;gap:10px;min-height:58px;padding:0 16px;border-radius:99px;transition:transform .35s cubic-bezier(.4,1.9,.5,1),background .3s,color .3s;text-align:left;line-height:1.1}
+.chip::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),0 1px 4px rgba(43,35,64,.25)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+
+.comms{display:grid;gap:4px}
+.comms a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:14px 6px;text-decoration:none;border-bottom:2px dotted rgba(43,35,64,.28)}
+.comms li:last-child a{border:0}
+.comms b{font:600 19px var(--head)}
+.comms span{color:var(--berry);font-weight:800;overflow-wrap:anywhere}
+footer{text-align:center;padding:10px 20px 40px;color:var(--soft);font-weight:700}
+
+@media(min-width:620px){
+  .hob{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .skills,.trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills .card:last-child,.trio .card:last-child{grid-column:1/-1}
+}
+@media(max-width:420px){.top a{padding:0 11px}.card{padding:22px}.hob{gap:10px}.chip{padding:0 13px;font-size:16px}}
+@media(min-width:900px){
+  section{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,80px);grid-template-areas:"s h" "s b"}
+  section.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h s" "b s"}
+  .stage{grid-area:s;position:sticky;top:14vh;height:72vh;align-self:start}
+  .head{grid-area:h}.body{grid-area:b}
+  #intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"h s";align-content:center}
+  #intro .stage{position:static;height:80vh}
+  #intro .head{align-self:center;gap:24px}
+  #numbers{display:grid;grid-template:none;grid-template-columns:minmax(0,1fr);min-height:90vh;align-content:center}
+  #numbers .head,#numbers .drops{grid-area:auto}
+  .drops{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{padding:32px}
+  .hob{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chip{min-height:88px;font-size:23px;padding:0 28px;gap:16px}.chip::before{width:20px;height:20px}
+}
+/* cards surface as they enter; they are always readable without this */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .card,.chip,#y2026 .proj li,#y2026 .fig li{animation:surface linear backwards;animation-timeline:view();animation-range:entry 0% entry 90px}
+  .job.card{animation-range:entry 0px entry 260px}
+  @keyframes surface{from{transform:translateY(70px) scale(.9) rotate(var(--tilt,1.6deg))}}
+  .card:nth-child(even),.proj li:nth-child(even){--tilt:-1.6deg}
+}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-view="rolled">
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="Sections">
+  <a class="me" href="#intro">Hari</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+</nav>
+
+<main>
+<section id="intro" data-shape="H" class="flip">
+  <div class="stage"></div>
+  <div class="head">
+    <h1>Hari Charan Perla</h1>
+    <div class="role"><i class="dot"></i><span class="drum" id="drum">
+      <span class="on">Triage manager, autonomy</span><span>AI/ML pipeline architect</span><span>Root-cause hunter</span><span>EV and autonomy enthusiast</span>
+    </span></div>
+    <p>I build the pipelines that find the failure before the driver does. Now at Rivian in Palo Alto.</p>
+    <div class="row"><a class="btn main" href="#experience">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+</section>
+
+<section id="numbers" data-shape="drops">
+  <div class="head"><h2>Twelve years of making vehicles smarter</h2>
+  <p>Automotive controls and software, from heavy equipment and transmissions to autonomous driving, data platforms and AI.</p></div>
+  <ul class="drops">
+    <li><div class="orb"><span class="num" data-n="12">12+</span></div><div><b>Years building</b><small>Automotive, autonomy and AI</small></div></li>
+    <li><div class="orb"><span class="num" data-n="85">85%</span></div><div><b>Manual triage automated</b><small>True and false positive sorting</small></div></li>
+    <li><div class="orb"><span class="num" data-n="80">80%</span></div><div><b>Backlog cleared</b><small>End-to-end triage ownership</small></div></li>
+    <li><div class="orb"><span class="num" data-n="40">40%</span></div><div><b>Faster resolution</b><small>Automated triage workflows</small></div></li>
+  </ul>
+</section>
+
+<section id="experience" data-shape="car" data-pin>
+  <div class="head"><h2>Experience</h2>
+    <div class="pick"><span>Show my 2026 projects</span><div class="seg" role="group" aria-label="Show my 2026 projects"><button data-to="rolled">Rolled up</button><button data-to="apart">Separate</button></div></div>
+  </div>
+  <div class="stage"></div>
+  <div class="body">
+    <article class="card job" id="rivian" style="--c:#FFB49A">
+      <header><time>2022 to now</time><h3>Rivian</h3><p>Triage Manager, Autonomy</p></header>
+      <ul class="list">
+        <li>Lead a team of 5+ engineers triaging high-impact autonomy issues across AEB, ACC/HWA, PAW, RCTW and BSW, on the road and in simulation.</li>
+        <li>Built automated triage workflows that cut issue-resolution time 40% and backlog 80%.</li>
+        <li>Shipped true/false positive classification for perception and planner events, with 85–90% less manual triage.</li>
+        <li>Wrote the PRD and proof of concept for DistilBERT routing of autonomy issues in JIRA.</li>
+        <li>Delivered executive dashboards on safety KPIs: phantom braking, false-positive AEB, lane departures and disengagements per 1,000 miles.</li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>DistilBERT</li><li>Databricks</li><li>MongoDB</li><li>Leadership</li></ul>
+      <div class="roll" id="roll">
+        <button id="rollbtn" aria-expanded="false" aria-controls="fold"><b>2026: AI takes the first pass</b><span>Six projects, four results</span><i></i></button>
+        <div class="fold" id="fold"><div id="slotA"></div></div>
+      </div>
+      <p class="moved">My 2026 projects have their own section. <a href="#y2026">Go to 2026 projects</a></p>
+    </article>
+    <article class="card job" style="--c:#C9BCFF">
+      <header><time>2020 to 2022</time><h3>General Motors</h3><p>Lead Performance Engineer, Lane Localization</p></header>
+      <ul class="list"><li>Led lane-localization performance tuning for Super Cruise (L2+) and Ultra Cruise (L3).</li><li>Defined localization metrics and evaluation criteria across road geometries, weather and traffic.</li><li>Built Python analytics to process raw vehicle logs and compare performance across releases.</li></ul>
+      <ul class="tags"><li>Super Cruise</li><li>Ultra Cruise</li><li>Python</li><li>Metrics</li></ul>
+    </article>
+    <article class="card job" style="--c:#9FE3C4">
+      <header><time>2014 to 2019</time><h3>General Motors</h3><p>Powertrain Controls Software Engineer</p></header>
+      <ul class="list"><li>Principal engineer for CVT control algorithms across design, calibration, validation and release.</li><li>Invented the patented ratio-drift control algorithm for cold launches and emergency braking.</li><li>Built MATLAB and C++ tooling to evaluate large validation datasets.</li></ul>
+      <ul class="tags"><li>MATLAB</li><li>C++</li><li>Controls</li><li>US patent</li></ul>
+    </article>
+    <article class="card job" style="--c:#FFE07A">
+      <header><time>2012 to 2014</time><h3>Caterpillar</h3><p>System Software Engineer</p></header>
+      <ul class="list"><li>Designed Stateflow models for sensor calibration logic on heavy-equipment platforms.</li><li>Performed hardware-in-the-loop testing and validation across multiple machine programs.</li></ul>
+      <ul class="tags"><li>Stateflow</li><li>HIL testing</li><li>Systems</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="y2026" data-shape="check" data-pin class="flip">
+  <div class="head"><h2>2026: AI takes the first pass</h2>
+    <p>This year at Rivian I put vision and language models to work on autonomy triage: sorting tickets, labeling events and sending people only the cases that need judgment.</p>
+    <div class="pick"><span>Show my 2026 projects</span><div class="seg" role="group" aria-label="Show my 2026 projects"><button data-to="rolled">Rolled up</button><button data-to="apart">Separate</button></div></div>
+  </div>
+  <div class="stage"></div>
+  <div class="body" id="slotB"></div>
+</section>
+
+<section id="projects" data-shape="code" data-pin>
+  <div class="head"><h2>Projects</h2><p>Tools I built for the job, and the ones I build after hours because repetitive work should run itself.</p></div>
+  <div class="stage"></div>
+  <div class="body" id="builds"></div>
+</section>
+
+<section id="skills" data-shape="knot" data-pin class="flip">
+  <div class="head"><h2>Skills</h2><p>Controls, data, machine learning and leadership, woven together.</p></div>
+  <div class="stage"></div>
+  <div class="body skills" id="skillset"></div>
+</section>
+
+<section id="recognition" data-shape="cvt" data-pin>
+  <div class="head"><h2>Patent and credentials</h2><p>The glass here is a CVT: a belt running between two pulleys, the part my patent keeps from drifting.</p></div>
+  <div class="stage"></div>
+  <div class="body">
+    <article class="card patent"><h3>Ratio-drift control in a CVT</h3><span class="num">US 10,690,245 B2</span><p>A control algorithm that eliminates ratio drift during cold launches and emergency braking, running in production transmissions.</p></article>
+    <div class="trio">
+      <article class="card"><h3>M.S., Purdue University</h3><p>Electrical and Computer Engineering, 2009 to 2012</p></article>
+      <article class="card"><h3>Team built from 0 to 7</h3><p>Assembled Rivian’s autonomy triage team from the ground up</p></article>
+      <article class="card"><h3>Two Udacity Nanodegrees</h3><p>Self-Driving Car Engineer and Sensor Fusion</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="hobbies" data-shape="camera" data-pin class="flip">
+  <div class="head"><h2>Off the clock</h2><p>I love photography, movies, superheroes (Iron Man included), motion graphics, web design, and automating repetitive tasks at work and at home. Pick one and the glass becomes it.</p></div>
+  <div class="stage"></div>
+  <div class="body"><div class="hob" id="hob"></div></div>
+</section>
+
+<section id="contact" data-shape="chat" data-pin>
+  <div class="head"><h2>Say hello</h2><p>I’m in Palo Alto, California.</p></div>
+  <div class="stage"></div>
+  <div class="body"><ul class="card comms">
+    <li><a href="mailto:perlaharicharan@gmail.com"><b>Email</b><span>perlaharicharan@gmail.com</span></a></li>
+    <li><a href="https://www.linkedin.com/in/hari-perla-68561528/"><b>LinkedIn</b><span>in/hari-perla</span></a></li>
+    <li><a href="https://github.com/hariperla"><b>GitHub</b><span>github.com/hariperla</span></a></li>
+    <li><a href="tel:3096213571"><b>Phone</b><span>309-621-3571</span></a></li>
+  </ul></div>
+</section>
+</main>
+<footer>Hari Charan Perla, 2026</footer>
+
+<script>
+/* ---------- content that repeats ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PASTEL=['#FFB49A','#C9BCFF','#9FE3C4','#FFE07A','#FFC2D6'];
+const tags=a=>`<ul class="tags">${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+{
+const figures=[
+  ['98%','Accuracy on auto-filed tickets','December dry run of LDM ticket triage, which filed 74% on its own.','#DCF3E7'],
+  ['4.4 days','Median time from event to decision','Down from 33.9 days. Team result, November snapshot.','#FFE4D6'],
+  ['1.5 s','Wait to load a reviewer’s picks','In LAVA, down from 25–30 seconds.','#E6DFFF'],
+  ['50%+','Drop in active bug-scan tickets','Team result, after rescanning everything older than four weeks.','#FFF1B8']];
+const work=[
+  ['May to December','VLM and LLM triage for AEB','Wrote the design and helped take it from proof of concept to production. The models read drive-data summaries and images from automatic emergency braking events, then write the label to Polaris. Only predictions with at least 90% confidence are tagged automatically.'],
+  ['October to December','LAVA and LDM ticket triage','Moved LDM ticket classification into scheduled LAVA runs that draw on past tickets and send uncertain cases to a person.'],
+  ['November to December','LAVA rulings for critical drive events','Created the review checklist, a shared format for decisions and automatic import of finished reviews, then made LAVA much faster to use.'],
+  ['August to December','Bug-scanner tickets, automated and audited','Built the path from bug scan to SYSINT ticket, with routing, duplicate detection and false-positive labels. Then audited earlier tickets against the current code.'],
+  ['All year','Coredump triage and weekly report','Sent a weekly report to about 60 autonomy engineers. Added stack traces to the dashboard and fixed a version mismatch in the data behind it.'],
+  ['October to December','Triage quality and Tagging Audit dashboards','Built the audit, review-queue and accuracy views for the triage team, and coached the team on repeat mistakes.']];
+$('#slotA').innerHTML=`<div class="work26" id="work26"><ul class="fig">${figures.map(f=>`<li style="--c:${f[3]}"><span class="num">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></li>`).join('')}</ul><ul class="proj">${work.map(w=>`<li><time>${w[0]}</time><h3>${w[1]}</h3><p>${w[2]}</p></li>`).join('')}</ul></div>`;
+
+const builds=[
+  ['AEB triage automation','A production Python pipeline that sorts true and false positives for perception and planner events. People used to work through 70–80 events a day each by hand.',['Python','SciKit-Learn','Pandas','REST APIs']],
+  ['DriveQ','Fleet assignment and management portal for weekend drive programs. It sorts triggered log data by symptom, finds root causes with rule-based models and VLMs that review camera frames and video, and builds datasets from the tagged events every week.',['MongoDB','Databricks','Python','MCAP','VLMs']],
+  ['JIRA issue routing','PRD and proof of concept for a DistilBERT model that sends each autonomy issue to the right owner before an engineer touches it.',['Python','DistilBERT','SciKit-Learn','Tkinter']],
+  ['Executive safety dashboards','On-road performance for leadership: phantom braking and false-positive AEB per 1,000 miles, lane departures, disengagements and LCoC acceptance rates.',['Databricks','Tableau','Streamlit','SQL']]];
+const G='https://github.com/hariperla/';
+const side=[
+  ['Options Arena Auto-Trader','Turns Telegram signals into live options orders through Robinhood MCP, with staged rollout and risk guards.'],
+  ['$100K options backtest engine','Tests the arena strategy on real historical options-chain data before a dollar goes live.'],
+  ['Smart Trading Signal Bot','Market-structure engine with multi-timeframe analysis and options strategies.','Smart_Trading_Signal_Bot'],
+  ['career-ops AI pipeline','Job-search system on Claude Code: offer scoring, CV generation, portal scanning and batch agents.','career-ops'],
+  ['Sensor fusion suite','Lidar obstacle detection, radar target generation, unscented Kalman filter and 3D object tracking in C++.','SFND_Lidar_Obstacle_Detection'],
+  ['Self-driving car projects','Advanced lane finding, a CNN traffic-sign classifier and an A* route planner.','CarND-Advanced-Lane-Finding']];
+$('#builds').innerHTML=builds.map((b,i)=>`<article class="card build" style="--c:${PASTEL[i]}"><h3>${b[0]}</h3><p>${b[1]}</p>${tags(b[2])}</article>`).join('')
+ +`<article class="card"><h3 style="font-size:28px;margin-bottom:14px">After hours</h3><ul class="side">${side.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<a class="link" href="${G+s[2]}">See the code on GitHub</a>`:''}</li>`).join('')}</ul></article>`;
+
+$('#skillset').innerHTML=[
+  ['Languages',['Python','MATLAB','C and C++','SQL']],
+  ['AI and machine learning',['Pandas','SciKit-Learn','NLP with DistilBERT','Model evaluation']],
+  ['Data and cloud',['Databricks','Tableau','Streamlit','MongoDB','AWS']],
+  ['Autonomy',['AEB, ACC and HWA','KPI and metrics design','Polaris','Foxglove','Simulation triage']],
+  ['Leadership and tools',['Program management','Executive communication','PRD and POC development','JIRA','Confluence','Agile and Scrum','Jenkins','Git','HIL testing','Stateflow']]
+].map((s,i)=>`<article class="card build" style="--c:${PASTEL[i]}"><h3>${s[0]}</h3>${tags(s[1])}</article>`).join('');
+
+$('#hob').innerHTML=[['Photography','camera'],['Movies','clapper'],['Superheroes','bolt'],['Motion graphics','bounce'],['Web design','browser'],['Automation','loop']]
+ .map((h,i)=>`<button class="chip" id="hob-${h[1]}" data-h="${h[1]}" style="--c:${PASTEL[i%5]}" aria-pressed="${!i}">${h[0]}</button>`).join('');
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- rolled up / separate ---------- */
+const roll=$('#roll');
+function setOpen(o){roll.classList.toggle('open',o);$('#rollbtn').setAttribute('aria-expanded',o)}
+function setView(v,go){
+  document.body.dataset.view=v;
+  (v==='apart'?$('#slotB'):$('#slotA')).append($('#work26'));
+  $$('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===v));
+  if(!go)return;
+  setOpen(v==='rolled');
+  const seg=$(v==='apart'?'#y2026 .seg':'#experience .seg');
+  seg.querySelector(`[data-to=${v}]`).focus({preventScroll:true});
+  (v==='apart'?$('#y2026'):roll).scrollIntoView({block:'start'});
+}
+$('#rollbtn').onclick=()=>setOpen(!roll.classList.contains('open'));
+$$('[data-to]').forEach(b=>b.onclick=()=>{if(document.body.dataset.view!==b.dataset.to)setView(b.dataset.to,true)});
+setView('rolled');
+
+/* ---------- small motions ---------- */
+if(!calm){
+  const r=[...$('#drum').children],dots=['#C2185B','#A8431C','#1E7A52','#FF9F1C'];let i=0;
+  setInterval(()=>{r.forEach(x=>x.classList.remove('off'));r[i].className='off';i=(i+1)%r.length;r[i].className='on';$('.dot').style.background=dots[i]},2600);
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);
+    const el=e.target,end=+el.dataset.n,suf=el.textContent.replace(/\d+/,''),t0=performance.now();
+    (function tick(t){const k=Math.min(1,Math.max(0,(t-t0)/1300));el.textContent=Math.round(end*(1-(1-k)**4))+suf;if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.6});
+  $$('[data-n]').forEach(n=>seen.observe(n));
+}
+</script>
+
+<script>
+/* ---------- the liquid glass ----------
+   Every shape is the same 18 glass capsules. Moving between shapes pulls each
+   capsule into a drop, scatters it, and lets it flow into its new place. */
+{
+const N=18,TAU=Math.PI*2,sin=Math.sin,cos=Math.cos;
+const COL={peach:[1,.60,.47],lav:[.70,.62,1],mint:[.47,.86,.68],butter:[1,.80,.30],pink:[1,.52,.68],mari:[1,.62,.20],heart:[.90,.22,.47]};
+const c=(a,b,r,k)=>({a,b,r,k});
+const line=(pts,r,ks,closed)=>{const o=[];for(let i=0;i<pts.length-(closed?0:1);i++)o.push({j:i?.7:0,...c(pts[i],pts[(i+1)%pts.length],r,[].concat(ks)[i%[].concat(ks).length])});return o};
+// links of a curve meet without a bulge (j:1); separate pieces fuse like liquid
+const curve=(f,n,r,ks,closed)=>line(Array.from({length:n+(closed?0:1)},(_,i)=>f(i/n)),r,ks,closed).map((e,i)=>{
+  const m=f((i+.5)/n);return{...e,j:i?1:0,s:m.map((v,x)=>v-(e.a[x]+e.b[x])/2)}});   // s: how far the piece bows
+const dot=(x,y,z,r,k)=>c([x,y,z],[x+.001,y,z],r,k);
+const tiltRing=(R,tx,tz)=>u=>{const a=u*TAU,x=R*cos(a),z=R*sin(a),y=z*sin(tx);return[x*cos(tz)-y*sin(tz),x*sin(tz)+y*cos(tz),z*cos(tx)]};
+const S={
+  H:{yaw:-.35,pitch:.12,sway:.4,bg:['peach','lav','butter'],p:[
+    c([-.62,-.86,0],[-.62,.86,0],.31,'peach'),c([.62,-.86,0],[.62,.86,0],.31,'lav'),c([-.62,0,0],[.62,0,0],.27,'pink'),
+    ...curve(tiltRing(1.5,.32,.3),12,.085,['mari','heart','butter','mint']),
+    dot(-1.25,1.2,.2,.15,'mint'),dot(1.3,-1.2,.3,.2,'butter'),dot(1.05,1.42,0,.1,'heart')]},
+  car:{yaw:-.5,pitch:.14,sway:.22,bg:['lav','mint','peach'],p:[
+    ...line([[-1.42,-.38,0],[-1.45,.12,0],[-1.16,.72,0],[.22,.74,0],[.68,.18,0],[1.36,.06,0],[1.46,-.38,0]],.15,['lav','lav','pink','pink','peach','peach']),
+    c([-1.42,-.38,0],[1.46,-.38,0],.17,'lav'),c([-1.36,.16,0],[.68,.16,0],.09,'pink'),c([-.36,.16,0],[-.36,.7,0],.08,'pink'),
+    c([-.86,-.56,-.26],[-.86,-.56,.26],.33,'butter'),c([.86,-.56,-.26],[.86,-.56,.26],.33,'butter'),
+    dot(1.5,-.12,.05,.13,'mari'),dot(-1.52,-.1,0,.11,'heart'),
+    ...curve(u=>[-1.9+3.8*u,-1.14+.07*sin(u*9),.1],3,.07,['mint','mint','mint'])]},
+  check:{yaw:.3,pitch:.1,sway:.3,bg:['pink','butter','lav'],p:[
+    ...curve(u=>[1.32*cos(u*TAU),1.32*sin(u*TAU),0],12,.12,['pink','peach','butter','mint','lav','lav'],true),
+    c([-.62,-.02,.1],[-.18,-.5,.1],.23,'mint'),c([-.18,-.5,.1],[.66,.5,.1],.23,'mint'),
+    dot(1.55,1.1,.2,.13,'heart'),dot(-1.5,-1.12,.2,.17,'mari'),dot(-1.42,1.2,0,.1,'lav')]},
+  code:{yaw:-.3,pitch:.1,sway:.34,bg:['butter','peach','mint'],p:[
+    c([-.72,.72,0],[-1.42,0,0],.21,'peach'),c([-1.42,0,0],[-.72,-.72,0],.21,'pink'),c([.72,.72,0],[1.42,0,0],.21,'lav'),c([1.42,0,0],[.72,-.72,0],.21,'mint'),
+    c([-.26,-.95,.1],[.26,.95,.1],.18,'mari'),
+    ...curve(tiltRing(1.75,.2,-.25),8,.06,['butter','heart']),
+    dot(-1.2,1.25,0,.14,'mint'),dot(1.25,-1.3,.1,.17,'butter')]},
+  knot:{yaw:0,pitch:.1,sway:.6,spin:.12,bg:['mint','lav','butter'],p:
+    curve(u=>{const a=u*TAU;return[.52*(sin(a)+2*sin(2*a)),.52*(cos(a)-2*cos(2*a)),-.62*sin(3*a)]},18,.2,['peach','peach','butter','mint','mint','lav'],true)},
+  cvt:{yaw:-.5,pitch:.22,sway:.24,bg:['butter','pink','peach'],p:[
+    c([-.86,-.3,-.2],[-.86,-.3,.2],.47,'lav'),c([.98,.42,-.2],[.98,.42,.2],.27,'mint'),
+    c([-.86,-.3,-.62],[-.86,-.3,.62],.13,'heart'),c([.98,.42,-.62],[.98,.42,.62],.11,'heart'),
+    ...(()=>{const A=[-.86,-.3],B=[.98,.42],Ra=.68,Rb=.46,D=Math.hypot(1.84,.72),th=Math.atan2(.72,1.84),al=Math.acos((Ra-Rb)/D);
+      const on=(C,R,g)=>[C[0]+R*cos(g),C[1]+R*sin(g),0],big=u=>on(A,Ra,th+al+(TAU-2*al)*u),small=u=>on(B,Rb,th-al+2*al*u),k=['mari','butter'];
+      return[...curve(big,6,.1,k),{...c(big(1),small(0),.1,'butter'),j:1},...curve(small,5,.1,k).map(e=>({...e,j:1})),{...c(small(1),big(0),.1,'mari'),j:1}]})()]},
+  camera:{yaw:-.4,pitch:.14,sway:.26,bg:['lav','peach','mint'],p:[
+    ...line([[-1.3,-.78,0],[-1.3,.6,0],[-.55,.62,0],[-.32,.95,0],[.32,.95,0],[.55,.62,0],[1.3,.6,0],[1.3,-.78,0]],.15,['lav','lav','pink','pink','pink','peach','peach'],true),
+    ...curve(u=>[.5*cos(u*TAU),-.08+.5*sin(u*TAU),.16],8,.13,['mint','mint','butter','butter'],true),
+    dot(0,-.08,.2,.2,'heart'),dot(.98,.32,.12,.1,'mari')]},
+  clapper:{yaw:-.3,pitch:.1,sway:.26,bg:['pink','butter','lav'],p:[
+    ...line([[-1.25,-.95,0],[-1.25,.28,0],[1.25,.28,0],[1.25,-.95,0]],.15,['pink','heart','pink','pink'],true),
+    c([-1.25,.52,0],[1.15,1.12,0],.15,'mari'),
+    c([-.75,.3,.14],[-.52,.62,.14],.07,'butter'),c([0,.3,.14],[.2,.84,.14],.07,'butter'),c([.7,.3,.14],[.9,1.0,.14],.07,'butter'),
+    c([-.34,.0,.05],[-.34,-.7,.05],.09,'mint'),c([-.34,-.7,.05],[.42,-.35,.05],.09,'mint'),c([.42,-.35,.05],[-.34,0,.05],.09,'mint'),
+    dot(1.5,1.35,0,.12,'lav'),dot(-1.5,1.15,.1,.15,'peach')]},
+  bolt:{yaw:-.35,pitch:.08,sway:.4,bg:['butter','peach','pink'],p:[
+    ...line([[.38,1.3,0],[-.72,-.1,0],[-.02,-.08,0],[-.38,-1.3,0],[.72,.16,0],[.04,.16,0]],.2,['mari','butter','heart','mari','butter','heart'],true),
+    ...curve(tiltRing(1.5,.35,.2),10,.07,['pink','peach','lav'],true),dot(-1.1,1.1,0,.13,'mint')]},
+  bounce:{yaw:-.2,pitch:.1,sway:.24,bg:['mint','lav','peach'],p:[
+    ...curve(u=>[-1.6+1.35*u,-.75+1.75*(1-(2*u-1)**2),0],6,.09,['lav','lav','pink']),
+    ...curve(u=>[-.25+1.05*u,-.75+1.05*(1-(2*u-1)**2),0],4,.09,['pink','peach']),
+    ...curve(u=>[.8+.5*u,-.75+1.3*u-.35*u*u,0],2,.09,['peach','butter']),
+    c([-1.75,-1.12,0],[1.75,-1.12,0],.1,'mint'),dot(1.4,.36,0,.38,'heart'),dot(-.92,.98,.02,.2,'mari'),dot(.27,.3,.02,.2,'butter')]},
+  browser:{yaw:-.35,pitch:.1,sway:.26,bg:['lav','mint','butter'],p:[
+    ...line([[-1.4,-.95,0],[-1.4,.98,0],[1.4,.98,0],[1.4,-.95,0]],.14,['lav','lav','mint','mint'],true),
+    c([-1.4,.55,0],[1.4,.55,0],.08,'lav'),dot(-1.1,.77,.12,.09,'heart'),dot(-.82,.77,.12,.09,'mari'),dot(-.54,.77,.12,.09,'mint'),
+    c([-.98,.18,0],[.1,.18,0],.11,'pink'),c([-.98,-.18,0],[-.3,-.18,0],.09,'peach'),
+    ...line([[.28,.1,.3],[.42,-.8,.3],[.62,-.52,.3],[.98,-.42,.3]],.1,['heart','mari','mari'],true)]},
+  loop:{yaw:-.3,pitch:.12,sway:.3,spin2:.35,bg:['mint','butter','lav'],p:[
+    ...curve(u=>{const a=.45+u*2.3;return[1.1*cos(a),1.1*sin(a),0]},6,.17,['mint','mint','butter']),
+    ...curve(u=>{const a=.45+Math.PI+u*2.3;return[1.1*cos(a),1.1*sin(a),0]},6,.17,['lav','lav','peach']),
+    ...[0,Math.PI].flatMap(o=>{const a=.45+2.3+o,t=[1.1*cos(a),1.1*sin(a)],w=d=>[t[0]+d[0],t[1]+d[1],0],ux=cos(a),uy=sin(a),dx=-sin(a),dy=cos(a),k=o?'heart':'mari';
+      const tip=w([dx*.3,dy*.3]);return[c(tip,w([ux*.42-dx*.1,uy*.42-dy*.1]),.15,k),c(tip,w([-ux*.42-dx*.1,-uy*.42-dy*.1]),.15,k)]}),
+    dot(0,0,0,.3,'pink')]},
+  chat:{yaw:-.3,pitch:.1,sway:.3,bg:['peach','butter','pink'],p:[
+    ...line([[-1.1,.95,0],[1.1,.95,0],[1.4,.62,0],[1.4,-.3,0],[1.1,-.62,0],[-.2,-.62,0],[-.82,-1.15,0],[-.8,-.62,0],[-1.12,-.62,0],[-1.4,-.3,0],[-1.4,.62,0]],.16,['pink','pink','peach','peach','butter','butter','mari','mari','lav','lav','lav'],true),
+    dot(-.62,.16,.1,.21,'heart'),dot(0,.16,.1,.21,'mari'),dot(.62,.16,.1,.21,'mint'),dot(1.55,1.3,0,.13,'lav')]}
+};
+// pad every shape to N with twins hidden inside the first pieces
+for(const k in S){const p=S[k].p;if(p.length>N)p.length=N;for(let i=0;p.length<N;i++)p.push({...p[i],r:p[i].r*.6})}
+const BG={peach:[1,.80,.71],lav:[.85,.81,1],mint:[.75,.94,.85],butter:[1,.92,.66],pink:[1,.83,.89]};
+
+/* ---------- shader ---------- */
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+#define M ${N+1}
+uniform vec4 A[M];uniform vec4 B[M];uniform vec4 K[M];uniform vec3 S[M];
+uniform vec2 res,ctr;uniform float cam,unit,k,t,R,mel,scr;uniform vec3 b0,b1,b2;
+float smin(float a,float b,float j){float g=max(k-.085*j,.02);float h=max(g-abs(a-b),0.)/g;return min(a,b)-h*h*g*.25;}
+float map(vec3 p){float d=9.;
+  for(int i=0;i<M;i++){vec3 q=p-A[i].xyz,b=B[i].xyz;float h=clamp(dot(q,b)*B[i].w,0.,1.);d=smin(d,length(q-b*h-S[i]*(4.*h*(1.-h)))-A[i].w,K[i].w);}
+  return d+mel*.03*sin(p.x*7.+t*3.)*sin(p.y*6.-t*2.)*sin(p.z*7.+t);}
+vec3 nrm(vec3 p){vec2 e=vec2(.0035,-.0035);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+vec3 hue(vec3 p){vec3 s=vec3(0.);float w=0.;
+  for(int i=0;i<M;i++){vec3 q=p-A[i].xyz,b=B[i].xyz;float h=clamp(dot(q,b)*B[i].w,0.,1.);float g=exp(-9.*(length(q-b*h-S[i]*(4.*h*(1.-h)))-A[i].w));s+=K[i].rgb*g;w+=g;}return s/w;}
+float flat2(vec2 p){float d=9.;
+  for(int i=0;i<M;i++){vec2 q=p-A[i].xy,b=B[i].xy;float h=clamp(dot(q,b)/max(dot(b,b),1e-5),0.,1.);d=min(d,length(q-b*h-S[i].xy*(4.*h*(1.-h)))-A[i].w);}return d;}
+// the wall behind the glass: cream, big soft blobs and two silk ribbons
+vec3 wall(vec2 f){
+  vec2 u=f/min(res.x,res.y),a=res/min(res.x,res.y);vec3 c=vec3(1.,.969,.949);
+  c=mix(c,b0,.95*smoothstep(.62,.12,length(u-a*vec2(.86,.84)-.06*vec2(sin(t*.21),cos(t*.17)))));
+  c=mix(c,b1,.95*smoothstep(.66,.10,length(u-a*vec2(.06,.52)-.07*vec2(cos(t*.16),sin(t*.23)))));
+  c=mix(c,b2,.9*smoothstep(.60,.10,length(u-a*vec2(.78,.10)-.06*vec2(sin(t*.19+2.),cos(t*.2)))));
+  for(int i=0;i<2;i++){float j=float(i);
+    float y=a.y*(.60-.34*j)+.13*sin(u.x*2.3+t*.22+j*2.4+scr)+.05*sin(u.x*5.1-t*.3+j);
+    float w=.075+.05*sin(u.x*2.9-t*.25+j*1.7+scr*1.4);float s=(u.y-y)/max(abs(w),.012);
+    float e=.012/max(abs(w),.012);float m=smoothstep(1.,1.-e*.6-.02,abs(s));
+    vec3 r=mix(mix(b1,b0,j),mix(b2,b1,j),.5+.5*sin(u.x*3.+t*.2));
+    r=mix(r,vec3(1.),.62*exp(-pow(s*sign(w)*1.6-.8,2.)*3.));r*=1.-.07*smoothstep(-.2,-1.,s*sign(w));
+    c=mix(c,r,m*.8);}
+  return c;}
+vec3 room(vec3 r){
+  vec3 c=mix(vec3(1.,.90,.86),vec3(1.),smoothstep(-.6,.7,r.y));
+  c=mix(c,vec3(.88,.80,1.),.55*smoothstep(.1,.9,-r.x));
+  float s=smoothstep(.30,.24,abs(r.x+.42))*smoothstep(.62,.55,abs(r.y-.45))*smoothstep(0.,.2,r.z);
+  s+=.7*smoothstep(.10,.06,abs(r.x-.62))*smoothstep(.75,.6,abs(r.y))*smoothstep(0.,.2,r.z);
+  return c*.92+s*1.1;}
+void main(){
+  vec2 f=gl_FragCoord.xy,q=(f-ctr)/unit;vec3 col=wall(f);
+  float far=R+.5;
+  if(dot(q,q)<far*far*1.3){
+    // coloured light falling through the glass onto the wall
+    vec2 sq=(q-vec2(.20,-.30))*.96;float sd=flat2(sq);
+    if(sd<.9){vec3 h=hue(vec3(sq,0.));float s=smoothstep(.5,-.22,sd);
+      col*=mix(vec3(1.),mix(h,vec3(.60,.50,.74),.45),s*.52);col+=h*.20*smoothstep(-.04,-.2,sd);}
+    vec3 ro=vec3(0.,0.,cam),rd=normalize(vec3(q,-cam));
+    float b=dot(ro,rd),h=b*b-dot(ro,ro)+R*R;
+    if(h>0.){float s=-b-sqrt(h),end=-b+sqrt(h),best=9.,bt=s,d;float px=1.2/unit;
+      for(int i=0;i<64;i++){d=map(ro+rd*s);if(d<best){best=d;bt=s;}if(d<.0015||s>end)break;s+=d*.88;}
+      float cov=1.-smoothstep(px*.15,px,best);
+      if(cov>0.){
+        vec3 p=ro+rd*bt,n=nrm(p),tint=hue(p);float nv=clamp(-dot(rd,n),0.,1.);
+        vec3 r1=refract(rd,n,.76);float w=.05;
+        for(int i=0;i<12;i++){float g=-map(p+r1*w);if(g<.004)break;w+=max(g,.02);}
+        vec3 x=p+r1*w,nx=-nrm(x);vec3 thr=vec3(0.);
+        for(int i=0;i<3;i++){vec3 r2=refract(r1,nx,1.24+.045*float(i));if(dot(r2,r2)<.1)r2=reflect(r1,nx);
+          vec3 back=wall(ctr+(x.xy+r2.xy/max(-r2.z,.25)*(1.5+x.z))*unit);
+          vec3 s1=mix(room(r2),back,smoothstep(.05,.35,-r2.z));
+          if(i==0)thr.r=s1.r;else if(i==1)thr.g=s1.g;else thr.b=s1.b;}
+        vec3 body=thr*pow(tint,vec3(.32+.72*(1.-exp(-1.5*w))));
+        body=mix(body,mix(tint,vec3(1.),.35),.3);
+        body*=mix(vec3(1.),tint*.82+.06,.75*pow(1.-nv,2.2));
+        float fr=.04+.80*pow(1.-nv,4.2);vec3 rr=reflect(rd,n);
+        vec3 L=normalize(vec3(-.5,.75,.65));
+        float sp=pow(max(dot(rr,L),0.),140.)*1.6+pow(max(dot(rr,normalize(vec3(.7,-.35,.6))),0.),50.)*.35;
+        vec3 film=.5+.5*cos(6.283*(vec3(0.,.33,.67)+nv*1.3+p.y*.25));
+        vec3 g=body+(film-.5)*.13*pow(1.-nv,1.5)+room(rr)*fr*.72+max(room(rr)-1.,0.)*.55+sp;
+        g+=tint*.22*pow(max(dot(n,-L),0.),2.);
+        col=mix(col,g,cov);
+      }}
+  }
+  col+=(fract(sin(dot(f,vec2(12.9898,78.233)))*43758.5453)-.5)/200.;
+  gl_FragColor=vec4(col,1.);}`;
+
+const cv=$('#gl'),gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,powerPreference:'high-performance'});
+if(gl)start();else document.documentElement.classList.add('nogl');
+
+function start(){
+  const U={};let prog;
+  function build(){
+    prog=gl.createProgram();
+    for(const[ty,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));return false}gl.attachShader(prog,s)}
+    gl.bindAttribLocation(prog,0,'p');gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));return false}
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    for(const u of['A','B','K','S','cam','res','ctr','unit','k','t','R','mel','scr','b0','b1','b2'])U[u]=gl.getUniformLocation(prog,u);
+    return true}
+  if(!build()){cv.replaceWith(cv.cloneNode());return}   // the plain pastel background remains
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true});
+  cv.addEventListener('webglcontextrestored',()=>{dead=!build();size();wake()});
+
+  const still=location.search.includes('still');
+  let dead=false,W=1,H=1,q=1,time=0,last=0,sum=0,count=0,before=0,fixed=false,raf=0,hobby='camera';
+  const secs=$$('section[data-shape]').map(el=>({el,name:el.dataset.shape,stage:el.querySelector('.stage'),pin:'pin'in el.dataset}));
+  const orbs=$$('.orb');
+  function size(){W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(devicePixelRatio||1,W<700?1.5:1.25)*q;cv.width=Math.round(W*d);cv.height=Math.round(H*d);gl.viewport(0,0,cv.width,cv.height)}
+
+  // where a section wants the glass, in CSS pixels
+  function seat(s){
+    if(s.name==='drops'){const r=orbs.map(o=>o.getBoundingClientRect());
+      const x=(r[0].left+r[3].right)/2,y=(r[0].top+r[3].bottom)/2,u=r[0].width/2.15;return{x,y,u,r}}
+    const r=s.stage.getBoundingClientRect();let y=r.top+r.height/2;
+    if(s.pin)y=Math.max(y,innerHeight*.33);
+    return{x:r.left+r.width/2,y,u:Math.min(r.width,r.height)/3.35}}
+  function dropShape(s){const k=['peach','lav','mint','butter'],p=[];
+    for(let i=0;i<N;i++){const r=s.r[i%4],x=(r.left+r.width/2-s.x)/s.u,y=-(r.top+r.height/2-s.y)/s.u,b=.05*sin(time*1.1+i%4*1.7);
+      p.push(i<16?c([x-b,y+b,0],[x+b,y-b,0],i<4?.95+.03*sin(time*1.4+i):.4,k[i%4]):dot(x+.85*(i%2?1:-1),y+.75,.4,.11,i%2?'heart':'mari'))}
+    return p}
+
+  // pose of a shape right now: turned, swaying, following the pointer
+  const look={x:0,y:0,tx:0,ty:0};
+  function pose(name,s){
+    if(name==='drops')return dropShape(s).map((e,i)=>({a:e.a,b:e.b,s:[0,0,0],r:e.r,j:0,k:i<16?COL[e.k].map(v=>v*.62+.38):COL[e.k]}));
+    const o=S[name],yaw=o.yaw+o.sway*sin(time*.55)+look.x*.5+(o.spin||0)*time,pit=o.pitch+.1*sin(time*.43)+look.y*.35,
+      cy=cos(yaw),sy=sin(yaw),cp=cos(pit),sp=sin(pit),ro=o.spin2?-o.spin2*time:.03*sin(time*.7),cr=cos(ro),sr=sin(ro),bob=.05*sin(time*.9);
+    const turn=(v,up)=>{const x0=v[0]*cr-v[1]*sr,y0=v[0]*sr+v[1]*cr,x=x0*cy+v[2]*sy,z=-x0*sy+v[2]*cy;return[x,y0*cp-z*sp+up,y0*sp+z*cp]};
+    return o.p.map((e,i)=>({a:turn(e.a,bob),b:turn(e.b,bob),s:e.s?turn(e.s,0):[0,0,0],r:e.r*(1+.05*sin(time*1.3+i*.9)),j:e.j||0,k:COL[e.k]}))}
+
+  let now=null,from=null,cur='',curSec=secs[0],m=1,bg=null,bgFrom=null,off={x:0,y:0,u:1};
+  const ease=x=>x<0?0:x>1?1:x*x*x*(x*(6*x-15)+10),mix=(a,b,e)=>a+(b-a)*e,mix3=(a,b,e)=>[mix(a[0],b[0],e),mix(a[1],b[1],e),mix(a[2],b[2],e)];
+  const scatter=Array.from({length:N},(_,i)=>{const a=i*2.399,z=1-2*(i+.5)/N,r=Math.sqrt(1-z*z);return[r*cos(a),r*sin(a),z*.6]});
+  const bgOf=n=>n==='drops'?[BG.mint,BG.butter,BG.lav]:S[n].bg.map(b=>BG[b]);
+  let frame={},cam=7,camFrom=7;
+  function update(dt){
+    time+=dt;look.x+=(look.tx-look.x)*Math.min(1,dt*4);look.y+=(look.ty-look.y)*Math.min(1,dt*4);
+    let s=secs[0];for(const z of secs){const r=z.el.getBoundingClientRect();if(r.height&&r.top<innerHeight*.62)s=z}
+    const name=s.el.id==='hobbies'?hobby:s.name,st=seat(s);
+    if(name!==cur){
+      if(cur&&!calm){from=now;bgFrom=bg;camFrom=cam;m=0;off={x:frame.x-st.x,y:frame.y-st.y,u:frame.u/st.u}}else m=1;
+      cur=name;curSec=s}
+    m=Math.min(1,m+dt/1.5);
+    const to=pose(name,st),e=ease(m),pull=sin(Math.PI*Math.min(1,m*1.02));
+    now=to;
+    if(m<1&&from)now=to.map((g,i)=>{const f=from[i],l=ease(m*1.45-.45*((i*7)%N)/N),w=sin(Math.PI*l),v=scatter[i];
+      let a=mix3(f.a,g.a,l),b=mix3(f.b,g.b,l);const c0=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],o=[v[0]*w*.55,v[1]*w*.55,v[2]*w*.4];
+      a=mix3(a,c0,w*.9).map((x,j)=>x+o[j]);b=mix3(b,c0,w*.9).map((x,j)=>x+o[j]);
+      return{a,b,s:mix3(f.s,g.s,l).map(x=>x*(1-w)),r:mix(f.r,g.r,l)+w*Math.max(0,.17-.4*Math.min(f.r,g.r)),j:mix(f.j,g.j,l)*(1-w),k:mix3(f.k,g.k,l)}});
+    const goal=bgOf(name);bg=m<1&&bgFrom?goal.map((g,i)=>mix3(mix3(bgFrom[i],g,e),[1,.96,.94],.55*pull)):goal;   // lift the middle so two pastels never turn grey
+    cam=mix(m<1?camFrom:0,name==='drops'?60:7,m<1?e:1);
+    frame={cam,x:st.x+off.x*(1-e)*(m<1),y:st.y+off.y*(1-e)*(m<1),u:st.u*(m<1?Math.pow(off.u,1-e):1),k:mix(.13,.42,pull*(m<1)),mel:m<1?pull:0}}
+
+  // a drop of glass that follows the finger or mouse and merges with the shape
+  const bead={x:0,y:0,px:0,py:0,r:-.3,until:0};
+  addEventListener('pointermove',poke,{passive:true});addEventListener('pointerdown',poke,{passive:true});
+  function poke(e){if(!bead.until||e.type==='pointerdown'){bead.px=e.clientX;bead.py=e.clientY}bead.x=e.clientX;bead.y=e.clientY;bead.until=performance.now()+(e.pointerType==='mouse'?4000:1500);
+    look.tx=(e.clientX/innerWidth-.5)*1.4;look.ty=(e.clientY/innerHeight-.5)*1.2;if(calm)wake()}
+
+  const Ad=new Float32Array((N+1)*4),Bd=new Float32Array((N+1)*4),Kd=new Float32Array((N+1)*4),Sd=new Float32Array((N+1)*3);
+  function draw(dt){
+    const s=cv.width/W;let far=0;
+    const put=(i,g)=>{const bx=g.b[0]-g.a[0],by=g.b[1]-g.a[1],bz=g.b[2]-g.a[2];Ad.set([...g.a,g.r],i*4);Bd.set([bx,by,bz,1/Math.max(1e-5,bx*bx+by*by+bz*bz)],i*4);Kd.set([...g.k,g.j||0],i*4);Sd.set(g.s||[0,0,0],i*3);
+      if(g.r>0)far=Math.max(far,Math.hypot(...g.a)+g.r,Math.hypot(...g.b)+g.r)};
+    now.forEach((g,i)=>put(i,g));
+    bead.px+=(bead.x-bead.px)*Math.min(1,dt*9);bead.py+=(bead.y-bead.py)*Math.min(1,dt*9);
+    const bx=(bead.px-frame.x)/frame.u,by=-(bead.py-frame.y)/frame.u,near=performance.now()<bead.until&&Math.hypot(bx,by)<far+.5&&cur!=='drops';
+    bead.r+=((near?.19:-.3)-bead.r)*Math.min(1,dt*5);
+    put(N,{a:bead.r>0?[bx,by,.25]:[0,0,-60],b:bead.r>0?[bx+.001,by,.25]:[0,0,-60],r:bead.r,k:COL.heart});
+    gl.uniform4fv(U.A,Ad);gl.uniform4fv(U.B,Bd);gl.uniform4fv(U.K,Kd);gl.uniform3fv(U.S,Sd);gl.uniform1f(U.cam,frame.cam);
+    gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.ctr,frame.x*s,(H-frame.y)*s);
+    gl.uniform1f(U.unit,frame.u*s);gl.uniform1f(U.k,frame.k);gl.uniform1f(U.t,time);gl.uniform1f(U.R,far+.12);gl.uniform1f(U.mel,frame.mel);gl.uniform1f(U.scr,scrollY/Math.max(500,innerHeight)*.55);
+    gl.uniform3fv(U.b0,bg[0]);gl.uniform3fv(U.b1,bg[1]);gl.uniform3fv(U.b2,bg[2]);
+    gl.drawArrays(gl.TRIANGLES,0,3)}
+
+  function loop(ts){
+    raf=0;if(dead||document.hidden)return;
+    const real=last?(ts-last)/1000:.016,dt=Math.min(.05,real);last=ts;
+    update(calm?0:dt);draw(dt);
+    // keep it smooth: trade sharpness, then card blur, for speed
+    if(!fixed&&real<.4){sum+=real;if(++count===24){const avg=sum/24;sum=count=0;
+      if(avg>.026){
+        if(before&&avg>before*.93){q=1;size();fixed=true;if(avg>.045){q=.6;size();document.documentElement.classList.add('lite')}}   // capped frame rate (low power mode), not a slow GPU
+        else if(q>.5){before=avg;q=Math.max(.5,q*.75);size()}
+        else{fixed=true;document.documentElement.classList.add('lite')}}
+      else before=0}}
+    if(!calm)wake()}
+  function wake(){if(!raf&&!still)raf=requestAnimationFrame(loop)}
+  addEventListener('visibilitychange',()=>{last=0;wake()});
+  let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw||cv.clientHeight!==H){rw=innerWidth;size()}if(calm)wake()});
+  if(calm)addEventListener('scroll',wake,{passive:true});
+  $('#hob').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;hobby=b.dataset.h;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));wake()});
+  size();
+  if(still)window.lg={run(sec){for(let i=0;i<sec*30;i++)update(1/30);draw(1/30);gl.finish()},set hobby(h){hobby=h}};
+  else wake();
+}
+}
+</script>
+</body>
+</html>
