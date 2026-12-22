@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../public/bay-drive";
 
 :root {
   --bg: #E9D8AC;
