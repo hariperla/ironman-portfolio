@@ -214,7 +214,7 @@ const SCENES = {
 
   /* paper plane */
   plane: { d: 5, p: 1.7,
-    svg: L('M14 118 C60 150 74 60 104 70 C134 80 110 124 88 104 C66 82 130 30 188 26', 'rgba(255,255,255,.55)', 3.4, 'path', 'stroke-dasharray="2 9"') + G('pl', P('M22 0 L-20 -16 L-10 0 L-20 16Z', C.w) + P('M22 0 L-10 0 L-20 16Z', C.b) + L('M22 0 H-10', C.i, 1.4, '', 'opacity=".4"')),
+    svg: L('M14 118 C60 150 74 60 104 70 C134 80 110 124 88 104 C66 82 130 30 188 26', '#C2185B', 3.4, 'path', 'stroke-dasharray="2 9"') + G('pl', P('M22 0 L-20 -16 L-10 0 L-20 16Z', C.w) + P('M22 0 L-10 0 L-20 16Z', C.b) + L('M22 0 H-10', C.i, 1.4, '', 'opacity=".4"')),
     init(k) { k.len = k.path[0].getTotalLength(); },
     tick(t, k) { const u = ease(seg(t, .2, 4.4)), p = k.path[0].getPointAtLength(u * k.len), q = k.path[0].getPointAtLength(Math.min(k.len, u * k.len + 2)), r = u > .995 ? -4 : Math.atan2(q.y - p.y, q.x - p.x) * 57.3; at(k.pl[0], p.x + seg(t, 4.4, 5) * 40, p.y - seg(t, 4.4, 5) * 4, 1.1, r); op(k.pl[0], seg(t, .1, .4) * (1 - seg(t, 4.5, 4.9))); } },
 };

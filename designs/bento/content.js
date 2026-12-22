@@ -10,7 +10,7 @@ const GROUPS = [
 
 const TILES = [
   /* top of the page */
-  { id: 'days', g: 'top', size: 'W', bg: 'peach', sc: 'days', big: '4.4 days', title: 'from event to decision', line: 'Median, down from 33.9 days.',
+  { id: 'days', g: 'top', size: 'W', bg: 'peach', sc: 'days', big: '4.4 days', title: 'from event to decision', line: 'Median, down from 33.9 days. Team result.',
     when: 'Rivian, 2026', stats: [['33.9 days', 'median before'], ['4.4 days', 'median now']], text: ['The median time from a drive event to a triage decision fell from 33.9 days to 4.4 days.', 'This is a team result, from the November snapshot.'] },
   { id: 'pile', g: 'top', size: 'S', bg: 'mint', sc: 'pile', big: '80%', title: 'smaller backlog',
     when: 'Rivian, 2022 to now', stats: [['80%', 'backlog cleared'], ['40%', 'faster issue resolution']], text: ['Automated triage workflows cut the backlog by 80% and the time to resolve an issue by 40%, with the team owning triage end to end.'] },
@@ -20,23 +20,23 @@ const TILES = [
   /* 2026 */
   { id: 'vlm', g: 'y2026', size: 'L', bg: 'lav', sc: 'vlm', title: 'VLM and LLM triage for AEB', line: 'Models read each emergency braking event and label it. Only confident answers are tagged automatically.',
     when: 'Rivian, May to December 2026', stats: [['90%', 'minimum confidence before a label is applied automatically']], text: ['I wrote the design and helped take it from proof of concept to production.', 'The models read drive-data summaries and images from automatic emergency braking events, then write the label to Polaris. Only predictions with at least 90% confidence are tagged automatically.'] },
-  { id: 'ldm', g: 'y2026', size: 'W', bg: 'butter', sc: 'sort', big: '98%', say: '98% accurate', title: 'LAVA and LDM ticket triage', line: 'Accuracy on tickets it filed by itself.',
-    when: 'Rivian, October to December 2026', stats: [['98%', 'accuracy on auto-filed tickets'], ['74%', 'of tickets filed on its own']], text: ['I moved LDM ticket classification into scheduled LAVA runs that draw on past tickets and send uncertain cases to a person.', 'Both numbers come from the December dry run.'] },
+  { id: 'ldm', g: 'y2026', size: 'W', bg: 'butter', sc: 'sort', big: '98%', say: '98% accurate', title: 'LAVA and LDM ticket triage', note: 'December dry run', line: 'Accuracy on auto-filed tickets, December dry run.',
+    when: 'Rivian, October to December 2026', stats: [['98%', 'accuracy on auto-filed tickets'], ['74%', 'of tickets filed on its own']], text: ['I moved LDM ticket classification into scheduled LAVA runs that draw on past tickets and send uncertain cases to a person.', 'In the December dry run it filed 74% of tickets on its own, with 98% accuracy on those.'] },
   { id: 'lava', g: 'y2026', size: 'S', bg: 'mint', sc: 'race', big: '1.5 s', say: '1.5 s to load', title: 'LAVA rulings', line: 'to load, from 25–30 s',
     when: 'Rivian, November to December 2026', stats: [['25–30 s', 'wait before'], ['1.5 s', 'wait now']], text: ['For critical drive events, I created the review checklist, a shared format for decisions and automatic import of finished reviews.', 'Then I made LAVA much faster to use: a reviewer’s picks now load in 1.5 seconds. The animation keeps the two waits in proportion.'] },
   { id: 'core', g: 'y2026', size: 'S', bg: 'peach', sc: 'mail', big: '~60', say: '~60 readers', title: 'Coredump report', line: 'engineers, every week',
     when: 'Rivian, all of 2026', text: ['A weekly coredump triage report goes to about 60 autonomy engineers.', 'I also added stack traces to the dashboard and fixed a version mismatch in the data behind it.'] },
-  { id: 'bugs', g: 'y2026', size: 'W', bg: 'pink', sc: 'bugs', big: '50%+', say: '50%+ fewer', title: 'Bug-scanner tickets', line: 'Fewer active tickets after the rescan.',
+  { id: 'bugs', g: 'y2026', size: 'W', bg: 'pink', sc: 'bugs', big: '50%+', say: '50%+ fewer', title: 'Bug-scanner tickets', note: 'Team result', line: 'Fewer active tickets after a rescan. Team result.',
     when: 'Rivian, August to December 2026', stats: [['50%+', 'drop in active bug-scan tickets']], text: ['I built the path from bug scan to SYSINT ticket, with routing, duplicate detection and false-positive labels, then audited earlier tickets against the current code.', 'The drop is a team result, after rescanning everything older than four weeks.'] },
   { id: 'dash', g: 'y2026', size: 'W', bg: 'mint', sc: 'dash', title: 'Triage quality and Tagging Audit dashboards', line: 'Audit, review queue and accuracy in one place.',
     when: 'Rivian, October to December 2026', text: ['I built the audit, review-queue and accuracy views for the triage team, and coached the team on repeat mistakes.'] },
 
   /* experience */
   { id: 'role', g: 'career', size: 'F', bg: 'glass', sc: 'team' },
-  { id: 'cvt', g: 'career', size: 'L', bg: 'mint', sc: 'cvt', title: 'A patented control algorithm at General Motors', line: 'US 10,690,245 B2. It stops ratio drift in a CVT during cold launches and emergency braking.',
-    when: 'Powertrain Controls Software Engineer, General Motors, 2014 to 2019', stats: [['US 10,690,245 B2', 'Ratio-Drift Control in a CVT']], text: ['I invented and shipped a control algorithm that eliminates ratio drift during cold launches and emergency braking. It runs in production transmissions.'], bullets: ['Principal engineer for CVT control algorithms across the full cycle: design, calibration, validation and release.', 'Built MATLAB and C++ tooling to evaluate large validation datasets.'], stack: ['MATLAB', 'C++', 'Controls'] },
   { id: 'lane', g: 'career', size: 'W', bg: 'lav', sc: 'lane', title: 'Lane localization, General Motors', line: 'Lead Performance Engineer for Super Cruise and Ultra Cruise, 2020 to 2022.',
     when: 'Lead Performance Engineer, General Motors, 2020 to 2022', bullets: ['Led lane-localization performance tuning for Super Cruise (L2+) and Ultra Cruise (L3).', 'Defined localization metrics and evaluation criteria across road geometries, weather and traffic.', 'Built Python analytics to process raw vehicle logs and compare performance across releases.'], stack: ['Python', 'Metrics', 'Super Cruise', 'Ultra Cruise'] },
+  { id: 'cvt', g: 'career', size: 'L', bg: 'mint', sc: 'cvt', title: 'Powertrain controls, General Motors', line: 'Powertrain Controls Software Engineer, 2014 to 2019. Inventor of a patented CVT control algorithm, US 10,690,245 B2.',
+    when: 'Powertrain Controls Software Engineer, General Motors, 2014 to 2019', stats: [['US 10,690,245 B2', 'Ratio-Drift Control in a CVT']], text: ['I invented and shipped a control algorithm that eliminates ratio drift during cold launches and emergency braking. It runs in production transmissions.'], bullets: ['Principal engineer for CVT control algorithms across the full cycle: design, calibration, validation and release.', 'Built MATLAB and C++ tooling to evaluate large validation datasets.'], stack: ['MATLAB', 'C++', 'Controls'] },
   { id: 'cat', g: 'career', size: 'W', bg: 'butter', sc: 'dig', title: 'Heavy equipment, Caterpillar', line: 'System Software Engineer, 2012 to 2014.',
     when: 'System Software Engineer, Caterpillar, 2012 to 2014', bullets: ['Designed Stateflow models for sensor calibration logic on heavy-equipment platforms.', 'Performed hardware-in-the-loop testing and validation across several machine programs.'], stack: ['Stateflow', 'HIL testing', 'Systems'] },
 
